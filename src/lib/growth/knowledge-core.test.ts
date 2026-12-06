@@ -4,6 +4,7 @@ import { growthFixture } from "../../data/growth-fixture.ts";
 import {
   articlesForEntity,
   articlesForTopic,
+  entityPageDates,
   entitiesForTopic,
   findPublicArticle,
   findPublicEntity,
@@ -17,6 +18,7 @@ import {
   siteLastModified,
   sourcesByIds,
   topicLastModified,
+  topicPageDates,
 } from "./knowledge-core.ts";
 
 test("only published rows are visible to readers", () => {
@@ -145,4 +147,35 @@ test("site lastmod is the newest public change anywhere", () => {
   const knowledge = withEntityDates({ tfda: "2026-10-01", "nutrition-facts-label": "2026-09-21" });
   assert.equal(siteLastModified(knowledge), "2026-10-01");
   assert.equal(siteLastModified({ ...knowledge, entities: [], articles: [] }), null);
+});
+
+test("entity page dates: created day is published, the latest change is updated", () => {
+  const entity = growthFixture.entities[0];
+  assert.deepEqual(
+    entityPageDates({
+      ...entity,
+      createdAt: "2026-09-03",
+      updatedAt: "2026-11-02",
+      reviewedAt: "2026-10-01",
+      dateModified: "2026-12-01",
+    }),
+    { published: "2026-09-03", modified: "2026-12-01" }
+  );
+  // Never updated: modified equals published, so the page shows one date.
+  assert.deepEqual(
+    entityPageDates({ ...entity, createdAt: "2026-09-03", updatedAt: "2026-09-03", reviewedAt: null, dateModified: null }),
+    { published: "2026-09-03", modified: "2026-09-03" }
+  );
+  // Content-module data has no row timestamps.
+  assert.deepEqual(
+    entityPageDates({ ...entity, createdAt: undefined, updatedAt: undefined, reviewedAt: null, dateModified: null }),
+    { published: null, modified: null }
+  );
+});
+
+test("topic page dates include changes to the topic's entities and articles", () => {
+  const topic = findPublicTopic(growthFixture, "food-labeling")!;
+  const dates = topicPageDates(growthFixture, { ...topic, createdAt: "2026-08-01", updatedAt: "2026-08-15" });
+  // The fixture article in food-labeling was modified 2026-09-03.
+  assert.deepEqual(dates, { published: "2026-08-01", modified: "2026-09-03" });
 });

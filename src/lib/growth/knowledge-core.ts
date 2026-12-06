@@ -27,6 +27,9 @@ export type GrowthEntity = {
   reviewedAt: string | null;
   /** Last real content change, including the code-owned reader guide (YYYY-MM-DD). */
   dateModified: string | null;
+  /** Database row timestamps (YYYY-MM-DD); absent when content comes from the content module. */
+  createdAt?: string | null;
+  updatedAt?: string | null;
   topicSlugs: string[];
   sourceIds: string[];
   /** 英文版：名詞的中文正式名稱。 */
@@ -55,6 +58,9 @@ export type GrowthTopic = {
   seoDescription: string;
   sortOrder: number;
   reviewedAt: string | null;
+  /** Database row timestamps (YYYY-MM-DD); absent when content comes from the content module. */
+  createdAt?: string | null;
+  updatedAt?: string | null;
 };
 
 export type GrowthArticle = {
@@ -227,4 +233,30 @@ export function growthSitemapPaths(knowledge: GrowthKnowledge): string[] {
     ...publishedEntities(knowledge).map((entity) => `/entities/${entity.slug}`),
     ...publishedArticles(knowledge).map((article) => `/articles/${article.slug}`),
   ];
+}
+
+export type PageDates = { published: string | null; modified: string | null };
+
+/**
+ * The dates an entity or topic page shows and puts in its Article schema.
+ * Published is the day the row was created on this site; modified is the latest
+ * of the row's last update, its last review and its recorded content change
+ * (for a topic, also its entities' and articles' changes). Modified is never
+ * earlier than published.
+ */
+function pageDates(published: string | null | undefined, modifiedCandidates: Array<string | null | undefined>): PageDates {
+  const modified = latestDate([published, ...modifiedCandidates]);
+  return { published: published ?? null, modified };
+}
+
+export function entityPageDates(entity: GrowthEntity): PageDates {
+  return pageDates(entity.createdAt, [entity.updatedAt, entity.reviewedAt, entity.dateModified]);
+}
+
+export function topicPageDates(knowledge: GrowthKnowledge, topic: GrowthTopic): PageDates {
+  return pageDates(topic.createdAt, [
+    topic.updatedAt,
+    topic.reviewedAt,
+    topicLastModified(knowledge, topic.slug),
+  ]);
 }

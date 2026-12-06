@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TopicJsonLd } from "@/components/growth-json-ld";
 import { GrowthShell, PrimaryCta } from "@/components/growth-shell";
+import { PageDateLine } from "@/components/growth-pages/entity-page";
 import { entityTypeLabel } from "@/lib/growth/entity-type-label";
 import { getLocalizedKnowledge, growthContentEn } from "@/lib/growth/knowledge-locale";
 import {
@@ -10,6 +11,7 @@ import {
   entitiesForTopic,
   findPublicTopic,
   publishedTopics,
+  topicPageDates,
 } from "@/lib/growth/knowledge-core";
 import {
   type GrowthLocale,
@@ -23,6 +25,8 @@ import { hasEnglishTopic } from "@/lib/growth/localize";
 const TEXT = {
   zh: {
     reviewed: "最後審閱：",
+    published: "發布：",
+    updated: "更新：",
     covers: "這個主題涵蓋什麼",
     questions: "核心問題",
     entities: "重要實體",
@@ -35,6 +39,8 @@ const TEXT = {
   },
   en: {
     reviewed: "Last reviewed: ",
+    published: "Published: ",
+    updated: "Updated: ",
     covers: "What this topic covers",
     questions: "Key questions",
     entities: "Key terms",
@@ -89,6 +95,7 @@ export async function TopicPageView({ locale, slug }: { locale: GrowthLocale; sl
   const ui = UI[locale];
   const text = TEXT[locale];
   const entities = entitiesForTopic(knowledge, topic.slug);
+  const dates = topicPageDates(knowledge, topic);
   const articles = articlesForTopic(knowledge, topic.slug);
   const otherTopics = publishedTopics(knowledge).filter((item) => item.slug !== topic.slug);
   const path = `/topics/${topic.slug}`;
@@ -112,6 +119,7 @@ export async function TopicPageView({ locale, slug }: { locale: GrowthLocale; sl
         topic={topic}
         breadcrumbs={breadcrumbs}
         entities={entities}
+        dates={dates}
         locale={locale}
       />
       <GrowthShell
@@ -126,6 +134,11 @@ export async function TopicPageView({ locale, slug }: { locale: GrowthLocale; sl
             <p className="growth-reviewed">
               {text.reviewed}
               {topic.reviewedAt}
+            </p>
+          ) : null}
+          {dates.published || dates.modified ? (
+            <p className="growth-reviewed growth-page-dates">
+              <PageDateLine dates={dates} text={text} />
             </p>
           ) : null}
           <p className="growth-lede">{topic.summary}</p>

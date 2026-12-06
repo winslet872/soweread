@@ -10,6 +10,8 @@ import { entityTypeLabel, splitEntityDescription } from "@/lib/growth/entity-typ
 import { getLocalizedKnowledge, growthContentEn } from "@/lib/growth/knowledge-locale";
 import {
   articlesForEntity,
+  entityPageDates,
+  type PageDates,
   findPublicEntity,
   findPublicTopic,
   publicRelationsForEntity,
@@ -31,6 +33,8 @@ const TEXT = {
     aliasJoin: "、",
     topic: "所屬主題：",
     reviewed: "最後審閱：",
+    published: "發布：",
+    updated: "更新：",
     definitionLabel: "釋義",
     notesLabel: "說明",
     relations: "知識關係",
@@ -50,6 +54,8 @@ const TEXT = {
     aliasJoin: ", ",
     topic: "Topic: ",
     reviewed: "Last reviewed: ",
+    published: "Published: ",
+    updated: "Updated: ",
     definitionLabel: "",
     notesLabel: "",
     relations: "Related terms",
@@ -193,6 +199,7 @@ export async function EntityPageView({ locale, slug }: { locale: GrowthLocale; s
                   {entity.reviewedAt}
                 </span>
               ) : null}
+              <PageDateLine dates={entityPageDates(entity)} text={text} />
             </p>
           </header>
 
@@ -290,6 +297,33 @@ export async function EntityPageView({ locale, slug }: { locale: GrowthLocale; s
           ) : null}
         </article>
       </GrowthShell>
+    </>
+  );
+}
+
+/** Published and updated dates, the same ones the Article schema carries. */
+export function PageDateLine({
+  dates,
+  text,
+}: {
+  dates: PageDates;
+  text: { published: string; updated: string };
+}) {
+  const showUpdated = dates.modified && dates.modified !== dates.published;
+  return (
+    <>
+      {dates.published ? (
+        <span>
+          {text.published}
+          <time dateTime={dates.published}>{dates.published}</time>
+        </span>
+      ) : null}
+      {showUpdated ? (
+        <span>
+          {text.updated}
+          <time dateTime={dates.modified!}>{dates.modified}</time>
+        </span>
+      ) : null}
     </>
   );
 }
