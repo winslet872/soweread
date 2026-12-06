@@ -1,9 +1,11 @@
-import type {
-  GrowthArticle,
-  GrowthEntity,
-  GrowthRelation,
-  GrowthSource,
-  GrowthTopic,
+import {
+  entityPageDates,
+  type GrowthArticle,
+  type GrowthEntity,
+  type GrowthRelation,
+  type GrowthSource,
+  type GrowthTopic,
+  type PageDates,
 } from "@/lib/growth/knowledge-core";
 import { type GrowthLocale, IN_LANGUAGE, localePath, UI } from "@/lib/growth/locale";
 import type { PrimaryArticle } from "@/lib/growth/primary-articles";
@@ -190,15 +192,51 @@ export function PrimaryArticleIndexJsonLd({
   );
 }
 
+/**
+ * The page's Article node, carrying the same published/updated dates the page
+ * shows. Omitted when the page has no dates (content served from the module).
+ */
+function articleNode(
+  baseUrl: string,
+  url: string,
+  pageId: string,
+  page: { headline: string; description: string; about: Record<string, unknown> },
+  dates: PageDates,
+  locale: GrowthLocale
+) {
+  const datePublished = dates.published ?? dates.modified;
+  if (!datePublished) return [];
+  return [
+    {
+      "@type": "Article",
+      "@id": `${url}#article`,
+      url,
+      headline: page.headline,
+      description: page.description,
+      inLanguage: IN_LANGUAGE[locale],
+      datePublished,
+      dateModified: dates.modified ?? datePublished,
+      author: { "@id": `${baseUrl}/#organization` },
+      publisher: { "@id": `${baseUrl}/#organization` },
+      image: `${baseUrl}/soweread-logo.png`,
+      mainEntityOfPage: { "@id": pageId },
+      about: page.about,
+      isPartOf: { "@id": websiteId(baseUrl, locale) },
+    },
+  ];
+}
+
 interface TopicJsonLdProps {
   baseUrl: string;
   topic: GrowthTopic;
   breadcrumbs: Breadcrumb[];
   entities: GrowthEntity[];
+  /** From `topicPageDates`: the same dates the page shows. */
+  dates: PageDates;
   locale?: GrowthLocale;
 }
 
-export function TopicJsonLd({ baseUrl, topic, breadcrumbs, entities, locale = "zh" }: TopicJsonLdProps) {
+export function TopicJsonLd({ baseUrl, topic, breadcrumbs, entities, dates, locale = "zh" }: TopicJsonLdProps) {
   const url = `${baseUrl}${localePath(locale, `/topics/${topic.slug}`)}`;
 
   return (
@@ -217,13 +255,26 @@ export function TopicJsonLd({ baseUrl, topic, breadcrumbs, entities, locale = "z
             inLanguage: IN_LANGUAGE[locale],
             isPartOf: { "@id": websiteId(baseUrl, locale) },
             publisher: { "@id": `${baseUrl}/#organization` },
-            ...(topic.reviewedAt ? { dateModified: topic.reviewedAt } : {}),
+            ...(dates.published ? { datePublished: dates.published } : {}),
+            ...(dates.modified ? { dateModified: dates.modified } : {}),
             hasPart: entities.map((entity) => ({
               "@type": "WebPage",
               url: `${baseUrl}${localePath(locale, `/entities/${entity.slug}`)}`,
               name: entity.name,
             })),
           },
+          ...articleNode(
+            baseUrl,
+            url,
+            `${url}#collectionpage`,
+            {
+              headline: topic.seoTitle || topic.name,
+              description: topic.seoDescription || topic.summary,
+              about: { "@type": "Thing", name: topic.name },
+            },
+            dates,
+            locale
+          ),
           breadcrumbNode(baseUrl, breadcrumbs),
         ],
       }}
@@ -275,6 +326,7 @@ export function EntityJsonLd({
   locale = "zh",
 }: EntityJsonLdProps) {
   const url = `${baseUrl}${localePath(locale, `/entities/${entity.slug}`)}`;
+  const dates = entityPageDates(entity);
 
   // Relation sources are shown next to each relation on the page (plan §7.2),
   // so they belong in `citation` too — merged with the entity's own sources
@@ -315,12 +367,25 @@ export function EntityJsonLd({
             inLanguage: IN_LANGUAGE[locale],
             isPartOf: { "@id": websiteId(baseUrl, locale) },
             publisher: { "@id": `${baseUrl}/#organization` },
-            ...(entity.reviewedAt ? { dateModified: entity.reviewedAt } : {}),
+            ...(dates.published ? { datePublished: dates.published } : {}),
+            ...(dates.modified ? { dateModified: dates.modified } : {}),
             citation: citationNodes(dedupedSources),
             ...(relations.length
               ? { mentions: relationMentions(baseUrl, entity.slug, relations, locale) }
               : {}),
           },
+          ...articleNode(
+            baseUrl,
+            url,
+            `${url}#webpage`,
+            {
+              headline: entity.seoTitle || entity.name,
+              description: entity.seoDescription || entity.description,
+              about: { "@id": `${url}#term` },
+            },
+            dates,
+            locale
+          ),
           breadcrumbNode(baseUrl, breadcrumbs),
         ],
       }}

@@ -67,6 +67,8 @@ async function loadKnowledge(config: SiteConfig): Promise<GrowthKnowledge> {
         seoDescription: topic.seoDescription,
         sortOrder: topic.sortOrder,
         reviewedAt: topic.reviewedAt?.toISOString().slice(0, 10) ?? null,
+        createdAt: topic.createdAt.toISOString().slice(0, 10),
+        updatedAt: topic.updatedAt.toISOString().slice(0, 10),
       })),
       entities: entities.map((entity) => ({
         id: entity.id,
@@ -81,6 +83,8 @@ async function loadKnowledge(config: SiteConfig): Promise<GrowthKnowledge> {
         seoDescription: entity.seoDescription,
         reviewedAt: entity.reviewedAt?.toISOString().slice(0, 10) ?? null,
         dateModified: entity.dateModified?.toISOString().slice(0, 10) ?? null,
+        createdAt: entity.createdAt.toISOString().slice(0, 10),
+        updatedAt: entity.updatedAt.toISOString().slice(0, 10),
         topicSlugs: topics
           .filter((topic) => topic.entities.some((link) => link.entityId === entity.id))
           .map((topic) => topic.slug),
