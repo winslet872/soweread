@@ -352,6 +352,8 @@ GEO 使用與 SEO 相同的可索引內容基礎，不建立虛構的特殊排�
 
 正式 growth deployment 應允許一般搜尋 crawler；是否允許訓練 crawler 另行作政策決定，不與搜尋收錄混為一談。
 
+2026-12-06 決定：訓練 crawler（GPTBot、ClaudeBot、Google-Extended 等）一律放行，與搜尋 crawler 相同（`src/app/robots.ts`）。
+
 ## 11. 流量導引策略
 
 增長站內容頁不得自動 `307` 到主站，否則無法形成自己的可索引內容。
