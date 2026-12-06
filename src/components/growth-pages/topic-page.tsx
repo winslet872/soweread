@@ -13,9 +13,9 @@ import {
 } from "@/lib/growth/knowledge-core";
 import {
   type GrowthLocale,
+  growthOpenGraph,
   languageAlternates,
   localePath,
-  OG_LOCALE,
   UI,
 } from "@/lib/growth/locale";
 import { hasEnglishTopic } from "@/lib/growth/localize";
@@ -71,14 +71,11 @@ export async function topicMetadata(locale: GrowthLocale, slug: string): Promise
     description: topic.seoDescription || topic.summary,
     alternates,
     robots: config.metaRobots,
-    openGraph: {
-      type: "website",
-      locale: OG_LOCALE[locale],
+    openGraph: growthOpenGraph(locale, {
       url: alternates.canonical,
-      siteName: UI[locale].siteName,
       title: topic.seoTitle || topic.name,
       description: topic.seoDescription || topic.summary,
-    },
+    }),
   };
 }
 

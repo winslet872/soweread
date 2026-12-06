@@ -6,7 +6,7 @@ import { GrowthShell } from "@/components/growth-shell";
 import { splitEntityDescription } from "@/lib/growth/entity-type-label";
 import { getLocalizedKnowledge } from "@/lib/growth/knowledge-locale";
 import { entitiesForTopic, publishedEntities, publishedTopics } from "@/lib/growth/knowledge-core";
-import { type GrowthLocale, languageAlternates, localePath, UI } from "@/lib/growth/locale";
+import { type GrowthLocale, growthOpenGraph, languageAlternates, localePath, UI } from "@/lib/growth/locale";
 
 const TOPICS_TEXT = {
   zh: {
@@ -45,11 +45,17 @@ export async function topicsIndexMetadata(locale: GrowthLocale): Promise<Metadat
   const { config } = await getLocalizedKnowledge(locale);
   if (!config.canServeGrowthContent) return { robots: { index: false, follow: false } };
   const text = TOPICS_TEXT[locale];
+  const alternates = languageAlternates(config.canonicalBaseUrl, locale, "/topics");
   return {
     title: text.title,
     description: text.description,
-    alternates: languageAlternates(config.canonicalBaseUrl, locale, "/topics"),
+    alternates,
     robots: config.metaRobots,
+    openGraph: growthOpenGraph(locale, {
+      url: alternates.canonical,
+      title: `${text.title}${locale === "zh" ? "｜" : " | "}${UI[locale].siteName}`,
+      description: text.description,
+    }),
   };
 }
 
@@ -99,11 +105,17 @@ export async function glossaryMetadata(locale: GrowthLocale): Promise<Metadata> 
   const { config } = await getLocalizedKnowledge(locale);
   if (!config.canServeGrowthContent) return { robots: { index: false, follow: false } };
   const text = GLOSSARY_TEXT[locale];
+  const alternates = languageAlternates(config.canonicalBaseUrl, locale, "/entities");
   return {
     title: text.title,
     description: text.description,
-    alternates: languageAlternates(config.canonicalBaseUrl, locale, "/entities"),
+    alternates,
     robots: config.metaRobots,
+    openGraph: growthOpenGraph(locale, {
+      url: alternates.canonical,
+      title: `${text.title}${locale === "zh" ? "｜" : " | "}${UI[locale].siteName}`,
+      description: text.description,
+    }),
   };
 }
 

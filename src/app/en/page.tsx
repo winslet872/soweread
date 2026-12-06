@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GrowthHome } from "@/components/growth-home";
 import { getLocalizedKnowledge } from "@/lib/growth/knowledge-locale";
-import { languageAlternates, OG_LOCALE, UI } from "@/lib/growth/locale";
+import { growthOpenGraph, languageAlternates, UI } from "@/lib/growth/locale";
 import { getRequestSiteConfig } from "@/lib/request-site-config";
 
 const DESCRIPTION =
@@ -22,14 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: DESCRIPTION,
     alternates,
     robots: config.metaRobots,
-    openGraph: {
-      type: "website",
-      locale: OG_LOCALE.en,
+    openGraph: growthOpenGraph("en", {
       url: alternates.canonical,
-      siteName: UI.en.siteName,
       title: UI.en.siteName,
       description: DESCRIPTION,
-    },
+    }),
   };
 }
 

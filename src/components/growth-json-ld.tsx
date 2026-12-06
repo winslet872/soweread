@@ -33,7 +33,6 @@ function organizationNode(baseUrl: string) {
     name: "潤讀知識站",
     alternateName: UI.en.siteName,
     url: baseUrl,
-    inLanguage: "zh-TW",
     // 與頁首實際顯示的標誌是同一個檔案，structured data 不得宣稱頁面上沒有的東西。
     logo: {
       "@type": "ImageObject",

@@ -18,9 +18,9 @@ import {
 } from "@/lib/growth/knowledge-core";
 import {
   type GrowthLocale,
+  growthOpenGraph,
   languageAlternates,
   localePath,
-  OG_LOCALE,
   UI,
 } from "@/lib/growth/locale";
 import { hasEnglishEntity } from "@/lib/growth/localize";
@@ -95,14 +95,12 @@ export async function entityMetadata(locale: GrowthLocale, slug: string): Promis
     // canonicalises an original entity page to soweread.com (plan §5.1).
     alternates,
     robots: config.metaRobots,
-    openGraph: {
+    openGraph: growthOpenGraph(locale, {
       type: "article",
-      locale: OG_LOCALE[locale],
       url: alternates.canonical,
-      siteName: UI[locale].siteName,
       title: entity.seoTitle || entity.name,
       description: entity.seoDescription || entity.description,
-    },
+    }),
   };
 }
 

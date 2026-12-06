@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 /**
  * 知識站的語系：中文是正本（網址不帶前綴），英文版掛在 /en 之下，
  * 比照主站 soweread.com 與 soweread.com/en/ 的做法。
@@ -108,3 +110,24 @@ export const UI = {
 } as const;
 
 export type GrowthUi = (typeof UI)[GrowthLocale];
+
+/**
+ * 每一頁完整的 Open Graph 標籤。Next.js 的 openGraph 是整包覆寫、不會逐欄合併，
+ * 只寫一部分的頁面會漏掉 og:image、og:site_name 等欄位，沒寫的頁面則整包沿用首頁的
+ * og:title 與 og:url，所以每一頁都經過這裡，一次給齊。
+ */
+export function growthOpenGraph(
+  locale: GrowthLocale,
+  page: { url: string; title: string; description: string; type?: "website" | "article" }
+): NonNullable<Metadata["openGraph"]> {
+  return {
+    type: page.type ?? "website",
+    locale: OG_LOCALE[locale],
+    url: page.url,
+    siteName: UI[locale].siteName,
+    title: page.title,
+    description: page.description,
+    // 與頁首標誌及 Organization.logo 是同一個檔案（600×400）。
+    images: [{ url: "/soweread-logo.png", width: 600, height: 400, alt: UI[locale].siteName }],
+  };
+}
