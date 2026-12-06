@@ -11,6 +11,22 @@
 	"observability": {
 		"enabled": true
 	},
+	// Runtime variables for the growth site (knowledge.soweread.com). They live
+	// here, not in the dashboard, because `wrangler deploy` replaces dashboard
+	// plain-text vars on every deploy (secrets are kept). Keep them identical to
+	// the Workers Builds *build* variables: pages are prerendered at build time.
+	// Secrets (DATABASE_URL, GROWTH_DATABASE_URL, DATABASE_DIRECT_URL,
+	// SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD) are set in the dashboard.
+	// Local `wrangler dev` overrides these with .dev.vars.
+	"vars": {
+		"SITE_ROLE_RESOLUTION": "env",
+		"SITE_ROLE": "growth",
+		"NEXT_PUBLIC_SITE_URL": "https://knowledge.soweread.com",
+		"PRIMARY_SITE_URL": "https://soweread.com",
+		"GROWTH_ENFORCE_CANONICAL_HOST": "true",
+		"NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-FSYTV0011X",
+		"UPLOADS_PUBLIC_URL": "https://images.soweread.com"
+	},
 	"services": [
 		{
 			// Self-reference used by OpenNext for ISR revalidation; must match "name".

@@ -48,10 +48,11 @@ Workers & Pages → Create → Import a repository → `winslet872/soweread`：
 ### 4. 環境變數：建置與執行兩邊都要填
 
 首頁等頁面在**建置時**就預先渲染，`SITE_ROLE` 等角色變數若只在執行環境設定，預先渲染出來的會是錯誤角色的頁面。
-所以下列變數要同時填在：
+所以要分兩處設定：
 
-- Settings → **Build** → Variables（建置時）
-- Settings → **Variables and Secrets**（執行時；密碼類選 Secret）
+- **建置時**：Settings → Build → Variables and secrets（下表「建置」欄打勾的都要填）
+- **執行時、不含密碼的變數**：寫在 `wrangler.jsonc` 的 `vars`，隨程式碼部署。**不要**在後台的 Runtime variables 手動加一般變數：每次 `wrangler deploy` 都會用設定檔覆蓋掉。
+- **執行時的密碼與連線字串**：Settings → Runtime variables and secrets，類型選 **Secret**（部署時會保留）
 
 growth 知識站（`knowledge.soweread.com`）的一組範例：
 
