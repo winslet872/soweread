@@ -28,11 +28,11 @@ npx wrangler r2 bucket create soweread-uploads
 npx wrangler d1 create soweread-tag-cache
 ```
 
-`d1 create` 會印出 `database_id`，貼到 `wrangler.jsonc` 取代 `REPLACE_WITH_D1_DATABASE_ID` 並提交。
+（2026-12-06 已建立；D1 ID 已寫入 `wrangler.jsonc`。）
 
 ### 2. 讓 `soweread-uploads` 可公開讀取
 
-R2 → `soweread-uploads` → Settings → Public access：綁自訂網域（建議 `images.soweread.com`）或開啟 r2.dev 網址。
+R2 → `soweread-uploads` → Settings → Custom Domains：已綁定 `images.soweread.com`（2026-12-06）。
 這個網址就是下面的 `UPLOADS_PUBLIC_URL`。
 
 ### 3. 連接 GitHub（Workers Builds）
@@ -62,13 +62,15 @@ growth 知識站（`knowledge.soweread.com`）的一組範例：
 | `NEXT_PUBLIC_SITE_URL` | `https://knowledge.soweread.com` | ✓ | ✓ |
 | `PRIMARY_SITE_URL` | `https://soweread.com` | ✓ | ✓ |
 | `GROWTH_ENFORCE_CANONICAL_HOST` | `true` | ✓ | ✓ |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | 原本的 GA 代碼 | ✓ | ✓ |
-| `UPLOADS_PUBLIC_URL` | 步驟 2 的網址 | ✓ | ✓ |
-| `DATABASE_URL` | Neon 連線字串 | ✓ | ✓（Secret） |
-| `GROWTH_DATABASE_URL` | 若有獨立資料庫 | ✓ | ✓（Secret） |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | `G-FSYTV0011X` | ✓ | ✓ |
+| `GROWTH_SITE_VERIFICATION` | Search Console meta tag token | ✓ | ✓ |
+| `UPLOADS_PUBLIC_URL` | `https://images.soweread.com` | ✓ | ✓ |
+| `DATABASE_URL` | growth Neon pooled URL | ✓ | ✓（Secret） |
+| `GROWTH_DATABASE_URL` | 同上（pooled） | ✓ | ✓（Secret） |
+| `DATABASE_DIRECT_URL` | growth Neon direct URL | | ✓（Secret） |
 | `SESSION_SECRET`、`ADMIN_EMAIL`、`ADMIN_PASSWORD` | 同 Vercel 時期 | | ✓（Secret） |
-| `CRON_SECRET` | 長隨機字串 | | ✓（Secret） |
 
+growth **不要**設 `CRON_SECRET`、`WORDPRESS_API_URL`、`BACKUP_DATABASE_URL`、`GROWTH_SITE_URL`、`BACKUP_SITE_URL`（同 `docs/vercel-deployment-roles.md` §2.1）。
 完整清單與各角色說明見 `.env.production.example`；值從原本的 Vercel 專案設定抄過來即可。
 不再需要 `BLOB_READ_WRITE_TOKEN`。
 
@@ -84,7 +86,7 @@ GitHub `winslet872/soweread` → Settings → Secrets and variables → Actions�
 - Secret `CRON_SECRET`：與 Worker 的 `CRON_SECRET` 相同
 - Variable `WORDPRESS_SYNC_URL`：負責同步的那個部署的 `/api/sync/wordpress` 完整網址
 
-growth 角色會回 `skipped: true`，不寫入任何資料；只有 primary／backup 角色真的會同步。
+目前只有 growth 站，**不需要設定**：兩個值都沒設時排程會直接略過（不會每天報錯）。日後開 primary／backup 部署才需要填。
 可在 Actions 頁面手動執行一次「WordPress sync」確認。
 
 ## 舊的 Vercel Blob 圖片

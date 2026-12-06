@@ -23,9 +23,11 @@ jobs:
           SYNC_URL: ${{ vars.WORDPRESS_SYNC_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
+          # The growth site (knowledge.soweread.com) has no mirror to sync and sets
+          # neither value, so an unconfigured repo skips instead of failing daily.
           if [ -z "$SYNC_URL" ] || [ -z "$CRON_SECRET" ]; then
-            echo "::error::Set the WORDPRESS_SYNC_URL variable and CRON_SECRET secret first."
-            exit 1
+            echo "::notice::WORDPRESS_SYNC_URL or CRON_SECRET is not set; no primary/backup deployment to sync, skipping."
+            exit 0
           fi
           status=$(curl -sS -o response.json -w "%{http_code}" \
             --max-time 300 \
