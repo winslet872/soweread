@@ -9,6 +9,7 @@ import {
 import { getSiteConfig, normalizeHostHeader } from "./lib/site-config";
 
 const SESSION_COOKIE = "swr_session";
+export const SITE_LANG_HEADER = "x-site-lang";
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -26,12 +27,21 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // The root layout renders <html lang>, but layouts cannot see the URL, so the
+  // proxy tells it which language this page is in (English lives under /en).
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set(
+    SITE_LANG_HEADER,
+    pathname === "/en" || pathname.startsWith("/en/") ? "en" : "zh-Hant-TW"
+  );
+  const next = () => NextResponse.next({ request: { headers: requestHeaders } });
+
   if (request.method !== "GET" && request.method !== "HEAD") {
-    return NextResponse.next();
+    return next();
   }
 
   if (shouldBypassBackupProxy(pathname)) {
-    return NextResponse.next();
+    return next();
   }
 
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
@@ -74,14 +84,14 @@ export function proxy(request: NextRequest) {
   if (!config.indexable) {
     const response = config.shouldRedirectInProxy
       ? redirectToPrimary(request, config, pathname, search)
-      : NextResponse.next();
+      : next();
     response.headers.set("X-Robots-Tag", "noindex, follow");
     return response;
   }
 
   // Growth and primary never perform a site-wide redirect: they have to own
   // their own indexable content (plan §11).
-  return NextResponse.next();
+  return next();
 }
 
 function notFound() {

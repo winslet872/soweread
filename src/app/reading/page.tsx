@@ -5,7 +5,7 @@ import { PrimaryArticleIndexJsonLd } from "@/components/growth-json-ld";
 import { GrowthShell } from "@/components/growth-shell";
 import { primaryArticles } from "@/data/primary-articles";
 import { getGrowthKnowledge } from "@/lib/growth/knowledge";
-import { languageAlternates } from "@/lib/growth/locale";
+import { growthOpenGraph, languageAlternates } from "@/lib/growth/locale";
 import { publishedTopics } from "@/lib/growth/knowledge-core";
 import { groupPrimaryArticles } from "@/lib/growth/primary-articles";
 
@@ -24,13 +24,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: DESCRIPTION,
     alternates: languageAlternates(config.canonicalBaseUrl, "zh", "/reading"),
     robots: config.metaRobots,
-    openGraph: {
-      type: "website",
-      locale: "zh_TW",
+    openGraph: growthOpenGraph("zh", {
       url: `${config.canonicalBaseUrl}/reading`,
       title: TITLE,
       description: DESCRIPTION,
-    },
+    }),
   };
 }
 

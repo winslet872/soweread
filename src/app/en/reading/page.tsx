@@ -7,7 +7,7 @@ import { growthContentEn } from "@/data/growth-content-en";
 import { primaryArticlesEn } from "@/data/primary-articles-en";
 import { getGrowthKnowledge } from "@/lib/growth/knowledge";
 import { publishedTopics } from "@/lib/growth/knowledge-core";
-import { IN_LANGUAGE, languageAlternates, OG_LOCALE } from "@/lib/growth/locale";
+import { growthOpenGraph, IN_LANGUAGE, languageAlternates } from "@/lib/growth/locale";
 import { localizeKnowledge } from "@/lib/growth/localize";
 import { groupPrimaryArticles } from "@/lib/growth/primary-articles";
 
@@ -27,13 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: DESCRIPTION,
     alternates,
     robots: config.metaRobots,
-    openGraph: {
-      type: "website",
-      locale: OG_LOCALE.en,
+    openGraph: growthOpenGraph("en", {
       url: alternates.canonical,
       title: TITLE,
       description: DESCRIPTION,
-    },
+    }),
   };
 }
 

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { GrowthAnalytics } from "@/components/growth-analytics";
 import { WebSiteJsonLd } from "@/components/json-ld";
 import { parseMeasurementId } from "@/lib/growth/analytics";
+import { growthOpenGraph } from "@/lib/growth/locale";
 import { getRequestSiteConfig } from "@/lib/request-site-config";
 import "./globals.css";
 
@@ -26,15 +28,12 @@ export async function generateMetadata(): Promise<Metadata> {
         ? { verification: { google: process.env.GROWTH_SITE_VERIFICATION.trim() } }
         : {}),
       alternates: { canonical: config.canonicalBaseUrl },
-      openGraph: {
-        type: "website",
-        locale: "zh_TW",
+      openGraph: growthOpenGraph("zh", {
         url: config.canonicalBaseUrl,
-        siteName: "潤讀知識站",
         title: "潤讀知識站",
         description:
           "以食品安全、營養科學與飲食標示為核心的知識整理站：主題中心、實體頁與可追溯的來源。",
-      },
+      }),
     };
   }
 
@@ -79,6 +78,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const config = await getRequestSiteConfig();
+  // Set by src/proxy.ts from the path: "en" under /en, otherwise Traditional Chinese
+  // (the same value as the pages' zh-Hant-TW hreflang).
+  const lang = (await headers()).get("x-site-lang") === "en" ? "en" : "zh-Hant-TW";
   // Analytics belongs to the growth site only: the backup deployment is a
   // private mirror and must not report traffic anywhere.
   const measurementId = config.canServeGrowthContent
@@ -86,7 +88,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     : null;
 
   return (
-    <html lang="zh-Hant">
+    <html lang={lang}>
       <body>
         {/* The growth pages emit their own Organization/WebSite graph, so the
             soweread.com graph must not be asserted on the growth domain. */}
