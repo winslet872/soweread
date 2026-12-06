@@ -3,6 +3,36 @@
 2026-12 起網站從 Vercel 搬到 Cloudflare Workers（Vercel 帳號因用量被暫停，回 `402 DEPLOYMENT_DISABLED`）。
 Next.js 透過 [OpenNext Cloudflare 轉接器](https://opennext.js.org/cloudflare) 跑在 Workers 上；資料庫仍是 Neon。
 
+## 現況（2026-12-06 完成上線）
+
+`https://knowledge.soweread.com` 已由 Worker `soweread` 服務，Vercel 不再參與。
+
+上線後實測：
+
+- `/api/health`：`role: growth`、`configIssues: 0`、`canonicalBaseUrl: https://knowledge.soweread.com`、`databaseUrlKey: GROWTH_DATABASE_URL`
+- `/`、`/en`、`/entities` 各列出 22 則名詞；詞條頁、議題頁、`/reading`、`sitemap.xml`、`robots.txt` 皆 200；`/blog` 404（growth 預期行為）
+- 主站 `soweread.com`（WordPress）不受影響
+
+| 資源 | 名稱 | 備註 |
+|---|---|---|
+| Worker | `soweread` | workers.dev：`soweread.linda-a65.workers.dev`（非正式網域會 308 到正式網域） |
+| 自訂網域 | `knowledge.soweread.com` | Worker Custom Domain，Production；原指向 Vercel 的 CNAME 已刪除 |
+| R2 | `soweread-opennext-cache` | ISR 快取 |
+| R2 | `soweread-uploads` | 後台圖片上傳；公開網域 `images.soweread.com` |
+| D1 | `soweread-tag-cache` | revalidatePath 標籤快取 |
+| Workers Builds | 連接 `winslet872/soweread` | `main` 自動部署；其他分支只上傳預覽版本（`opennextjs-cloudflare upload`） |
+
+相關 PR：#39（搬遷主體）、#40（執行時變數移入 `wrangler.jsonc`）。
+
+尚未補：`GROWTH_SITE_VERIFICATION`（Search Console meta tag token）。
+
+### 上線過程踩到的坑
+
+- **只設建置變數，執行時會跑成 primary 角色**：第一次部署 `/api/health` 回 `role: primary`、詞條頁 404。非機密的執行時變數要寫在 `wrangler.jsonc` 的 `vars`（#40）。
+- **建置時沒有資料庫，首頁會是空的**：`/`、`/en` 沒有 `revalidate`，建置時就固定。建置變數必須有 `DATABASE_URL`、`GROWTH_DATABASE_URL`（Secret），改完要重新建置。
+- **後台新增變數要按頁面底部的 Save**，否則不會存。
+- **`wrangler secret bulk` 被拒**：推送非 main 分支會產生「已上傳未部署」的預覽版本，此時要改用 `wrangler versions secret bulk`，下次部署會帶上。
+
 ## 架構對照
 
 | 用途 | Vercel 時期 | Cloudflare |
@@ -77,8 +107,8 @@ growth **不要**設 `CRON_SECRET`、`WORDPRESS_API_URL`、`BACKUP_DATABASE_URL`
 
 ### 5. 網域
 
-Worker `soweread` → Settings → Domains & Routes → 加入 `knowledge.soweread.com`（網域需在 Cloudflare 管理 DNS）。
-之後把 DNS 從 Vercel 指過來。
+Worker `soweread` → Domains → Add Domain → 選 zone `soweread.com` → 子網域填 `knowledge`（**不可留空**，留空會綁到主站 `soweread.com` 本身）→ Production。
+若已有同名 DNS 紀錄（例如原本指向 Vercel 的 CNAME），要先到 DNS 刪除，否則會被拒絕。
 
 ### 6. 每日 WordPress 同步
 
@@ -90,10 +120,11 @@ GitHub `winslet872/soweread` → Settings → Secrets and variables → Actions�
 目前只有 growth 站，**不需要設定**：兩個值都沒設時排程會直接略過（不會每天報錯）。日後開 primary／backup 部署才需要填。
 可在 Actions 頁面手動執行一次「WordPress sync」確認。
 
-## 舊的 Vercel Blob 圖片
+## 舊的 Vercel Blob 圖片：不需遷移（2026-12-06 確認）
 
-既有文章裡的圖片網址仍指向 `*.public.blob.vercel-storage.com`，`next.config.ts` 仍允許這個網域。
-Vercel 帳號停用後這些圖片可能也無法讀取；需要從 Vercel 下載後上傳到 `soweread-uploads`，再把資料庫裡的網址換掉。
+掃描 growth 資料庫所有 text、varchar、jsonb 欄位（含 `Post.content`、`Post.coverImage`），沒有任何 `*.public.blob.vercel-storage.com` 網址；
+`Post` 表在 growth 資料庫為 0 筆，Blob 上傳只發生在已不存在的 `soweread-backup` 專案。
+因此 `next.config.ts` 已移除 Vercel Blob 圖片網域，往後上傳一律進 R2 `soweread-uploads`。
 
 ## 本機開發與預覽
 

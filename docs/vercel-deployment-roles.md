@@ -1,5 +1,8 @@
 # Vercel 部署：primary／growth／backup 角色隔離
 
+> **已停用（2026-12-06）**：網站已搬到 Cloudflare Workers，部署與環境變數改見 [cloudflare-deploy.md](cloudflare-deploy.md)。
+> 本文件保留作為角色隔離設計（primary／growth／backup、各角色該設哪些變數）的參考；其中 Vercel 專案、網域與 cron 的操作說明已不適用。
+
 **狀態（2026-09-08）：growth 已從 `soweread.vercel.app` 遷移至自有子網域 `https://knowledge.soweread.com`。**
 
 網域設定：`knowledge` 是 `soweread.com`（既有 WordPress 主站網域，DNS 在 hosting.com 的 cPanel）底下新增的一筆 **CNAME** 記錄，指到 Vercel 配發的 `<random>.vercel-dns-0xx.com`。`soweread.vercel.app` 仍留在 Vercel Domains 清單裡（未移除），靠 `GROWTH_ENFORCE_CANONICAL_HOST` 的既有機制（[proxy.ts:55](../src/proxy.ts)）308 轉址到新網域，不需要另外設定 redirect。

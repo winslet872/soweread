@@ -15,12 +15,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     remotePatterns: [
+      // The Vercel Blob host was dropped on 2026-12-06: a scan of every text and
+      // jsonb column in the growth database found no Blob URLs to keep serving.
       ...(uploadsHost ? [{ protocol: "https" as const, hostname: uploadsHost }] : []),
-      // Images uploaded before the move to Cloudflare still point at Vercel Blob.
-      {
-        protocol: "https",
-        hostname: "*.public.blob.vercel-storage.com",
-      },
     ],
   },
 };
