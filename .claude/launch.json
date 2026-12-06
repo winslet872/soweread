@@ -4,8 +4,22 @@
     {
       "name": "growth-preview",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev:growth"],
+      "runtimeArgs": [
+        "run",
+        "dev:growth"
+      ],
       "port": 3100
+    },
+    {
+      "name": "cf-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "dev",
+        "--port",
+        "8787"
+      ],
+      "port": 8787
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "soweread",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"services": [
+		{
+			// Self-reference used by OpenNext for ISR revalidation; must match "name".
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "soweread"
+		}
+	],
+	"r2_buckets": [
+		{
+			// ISR / data cache (pages with `revalidate`, revalidatePath).
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "soweread-opennext-cache"
+		},
+		{
+			// Admin image uploads (replaces Vercel Blob). Serve it publicly through
+			// a custom domain or r2.dev and put that URL in UPLOADS_PUBLIC_URL.
+			"binding": "UPLOADS_BUCKET",
+			"bucket_name": "soweread-uploads"
+		}
+	],
+	"d1_databases": [
+		{
+			// Tag cache so revalidatePath() invalidates cached pages.
+			"binding": "NEXT_TAG_CACHE_D1",
+			"database_name": "soweread-tag-cache",
+			"database_id": "REPLACE_WITH_D1_DATABASE_ID"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				// Queue for time-based revalidation (`export const revalidate = 3600`).
+				"name": "NEXT_CACHE_DO_QUEUE",
+				"class_name": "DOQueueHandler"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["DOQueueHandler"]
+		}
+	],
+	"images": {
+		// next/image optimization through Cloudflare Images.
+		"binding": "IMAGES"
+	}
+}

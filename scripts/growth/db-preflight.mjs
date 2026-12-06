@@ -9,13 +9,13 @@
 // 可選：--expect-entity <slug> 一併印出該實體目前的 seoTitle／seoDescription，
 // 方便在 Actions log 對照寫入前後。
 
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '../../prisma/create-client.mjs';
 
 const args = process.argv.slice(2);
 const expectIndex = args.indexOf('--expect-entity');
 const expectSlug = expectIndex >= 0 ? args[expectIndex + 1] : null;
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 try {
   const [entities, topics] = await Promise.all([
     prisma.entity.count({ where: { publicationStatus: 'published' } }),

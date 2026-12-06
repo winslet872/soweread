@@ -11,7 +11,7 @@
 // 往前 28 天、dataState: 'final'。
 
 import './lib/env.mjs';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '../../prisma/create-client.mjs';
 import { googlePost } from './lib/google-auth.mjs';
 import { loadGrowthSites } from './lib/load-config.mjs';
 import { collectCoverage } from './lib/url-inspection.mjs';
@@ -104,7 +104,7 @@ async function ingestSite(prisma, site, range) {
 async function main() {
   const sites = loadGrowthSites();
   const range = dateRange();
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
 
   let succeeded = 0;
   try {

@@ -14,7 +14,7 @@
 // 執行：node scripts/growth/experiment.mjs add --site growth --page /topics/xxx --change "..." --hypothesis "..."
 
 import './lib/env.mjs';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '../../prisma/create-client.mjs';
 import { isDue, buildBaseline } from './lib/experiments.mjs';
 import { loadGrowthSites } from './lib/load-config.mjs';
 import { googlePost } from './lib/google-auth.mjs';
@@ -197,7 +197,7 @@ async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const args = parseArgs(rest);
   const sites = loadGrowthSites();
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
 
   try {
     switch (cmd) {

@@ -18,7 +18,7 @@
 // 前置：需先跑過 npm run growth:ingest（讀 growth／primary 兩站最新的 GrowthSnapshot）
 
 import './lib/env.mjs';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '../../prisma/create-client.mjs';
 import { loadGrowthConfig, loadGrowthSites } from './lib/load-config.mjs';
 import { classify } from './lib/opportunity-classify.mjs';
 import { fetchSerpMany } from './lib/serper-client.mjs';
@@ -121,7 +121,7 @@ async function main() {
 
   const config = loadGrowthConfig();
   const sites = loadGrowthSites();
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
 
   try {
     for (const site of sites) {

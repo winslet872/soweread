@@ -22,7 +22,7 @@
 //   DATABASE_URL（Prisma 連線，沿用既有慣例）
 
 import './lib/env.mjs';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '../../prisma/create-client.mjs';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 
@@ -31,7 +31,7 @@ function buildSubject(report) {
 }
 
 async function main() {
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
   let report;
   try {
     report = await prisma.growthReport.findFirst({ orderBy: { endDate: 'desc' } });

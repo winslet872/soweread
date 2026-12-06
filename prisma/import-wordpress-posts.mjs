@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
-import { PrismaClient } from "@prisma/client";
+import { createPrismaClient } from "./create-client.mjs";
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 const sourcePath = new URL("./wordpress-posts.json", import.meta.url);
 
 const wpPosts = JSON.parse(await readFile(sourcePath, "utf8"))
