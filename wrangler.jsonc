@@ -36,7 +36,7 @@
 			// Tag cache so revalidatePath() invalidates cached pages.
 			"binding": "NEXT_TAG_CACHE_D1",
 			"database_name": "soweread-tag-cache",
-			"database_id": "REPLACE_WITH_D1_DATABASE_ID"
+			"database_id": "cdd59b0a-4b25-4788-b233-f45c51081387"
 		}
 	],
 	"durable_objects": {
