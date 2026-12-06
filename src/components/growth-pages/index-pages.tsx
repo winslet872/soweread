@@ -34,7 +34,7 @@ const GLOSSARY_TEXT = {
   en: {
     title: "Glossary",
     description:
-      "Every term on So We Read Knowledge, from food safety and pesticides to labelling rules, certification marks and the agencies behind them, grouped by topic, each with a definition and traceable sources.",
+      "Every term on So We Read Knowledge, from pesticides to labelling rules, certification marks and agencies, grouped by topic, with definitions and sources.",
     empty: "No terms have been published yet.",
     count: (n: number) => `${n} terms so far.`,
     other: "Other terms",
