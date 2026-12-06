@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 const TITLE = "Articles on So We Read";
 const DESCRIPTION =
-  "The long-form articles published in English on So We Read (soweread.com/en/), grouped by subject with their publication dates. Only titles and links are listed here; read the articles on So We Read.";
+  "Long-form articles published in English on So We Read (soweread.com/en/), grouped by subject with dates. Titles and links only; read them on So We Read.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { config } = await getGrowthKnowledge();
