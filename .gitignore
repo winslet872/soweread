@@ -21,3 +21,9 @@ public/uploads/
 
 # 意外產生的嵌套 clone（本地保留，不入版控）
 /soweread/
+
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars
+.dev.vars.*

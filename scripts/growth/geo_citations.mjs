@@ -41,8 +41,8 @@ if (args.includes('--replay')) {
 
 async function replay({ apply }) {
   const config = loadGrowthConfig();
-  const { PrismaClient } = await import('@prisma/client');
-  const prisma = new PrismaClient();
+  const { createPrismaClient } = await import('../../prisma/create-client.mjs');
+  const prisma = createPrismaClient();
   try {
     const jobs = await prisma.citationBatchJob.findMany({ where: { status: 'completed' }, orderBy: { completedAt: 'asc' } });
     let replayed = 0;
@@ -110,8 +110,8 @@ if (dryRun) {
   process.exit(0);
 }
 
-const { PrismaClient } = await import('@prisma/client');
-const prisma = new PrismaClient();
+const { createPrismaClient } = await import('../../prisma/create-client.mjs');
+const prisma = createPrismaClient();
 try {
   const completedAt = new Date();
   const stamp = completedAt.getTime();

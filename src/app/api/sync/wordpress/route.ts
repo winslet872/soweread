@@ -6,7 +6,7 @@ import { getBackupSiteConfig } from "@/lib/site-config";
 export const dynamic = "force-dynamic";
 
 async function handle(request: NextRequest) {
-  // A growth-only deployment has no mirror to sync. `vercel.json` is shared by
+  // A growth-only deployment has no mirror to sync. The daily sync job may hit
   // every project, so answer the daily cron with an explicit skip before the
   // authorization check — otherwise a project with no CRON_SECRET reports a
   // failing cron every day and hides real sync failures.

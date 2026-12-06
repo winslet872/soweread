@@ -5,10 +5,10 @@
  *   2. Run: npm run db:push  (to create schema in Neon)
  *   3. Run: node prisma/import-to-neon.mjs
  */
-import { PrismaClient } from "@prisma/client";
+import { createPrismaClient } from "./create-client.mjs";
 import { readFileSync } from "fs";
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 async function main() {
   const raw = readFileSync("prisma/sqlite-export.json", "utf-8");

@@ -2,7 +2,7 @@
 // 補齊既有快照的獨立 property 統計；不覆寫原 query/page rows、coverage 或 fetchedAt。
 // 預設 dry-run；例：node scripts/growth/backfill_totals.mjs --end-date 2026-10-23 --apply
 import './lib/env.mjs';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '../../prisma/create-client.mjs';
 import { loadGrowthSites } from './lib/load-config.mjs';
 import { fetchPropertyTotals } from './lib/gsc-totals.mjs';
 import { verifiedPropertyTotals } from './lib/report-metrics.mjs';
@@ -12,7 +12,7 @@ const args = process.argv.slice(2);
 const index = args.indexOf('--end-date');
 const endDate = index >= 0 ? args[index + 1] : undefined;
 const apply = args.includes('--apply');
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 try {
   if (!isCalendarDate(endDate) || args.some((arg, i) => i !== index + 1 && !['--end-date', '--apply', '--dry-run'].includes(arg)) || (apply && args.includes('--dry-run'))) {
     throw new Error('用法：backfill_totals.mjs --end-date YYYY-MM-DD [--apply | --dry-run]');

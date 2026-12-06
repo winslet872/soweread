@@ -21,7 +21,7 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { PrismaClient } from "@prisma/client";
+import { createPrismaClient } from "../prisma/create-client.mjs";
 
 const dryRun = process.argv.includes("--dry-run");
 
@@ -106,7 +106,7 @@ async function main() {
     throw new Error("缺少 DATABASE_URL，拒絕執行。");
   }
 
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
   const entityIdBySlug = new Map(content.entities.map((item) => [item.slug, item.id]));
   const topicIdBySlug = new Map(content.topics.map((item) => [item.slug, item.id]));
 

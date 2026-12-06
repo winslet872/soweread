@@ -18,7 +18,7 @@
 // 章節（見 lib/render-geo.mjs）；沒有已完成的 job 就整段省略，不放空章節佔位符。
 
 import './lib/env.mjs';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from '../../prisma/create-client.mjs';
 import { pathToFileURL } from 'node:url';
 import { loadGrowthConfig, loadGrowthSites } from './lib/load-config.mjs';
 import { classify } from './lib/opportunity-classify.mjs';
@@ -423,7 +423,7 @@ export function renderReport(bySite, skippedSites, config, latestGeoJob, geoHist
 async function main() {
   const config = loadGrowthConfig();
   const sites = loadGrowthSites();
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
 
   try {
     const bySite = [];

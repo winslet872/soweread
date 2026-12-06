@@ -18,7 +18,7 @@ export async function syncWordPressPosts() {
   const config = getBackupSiteConfig();
   // The mirror is only ever written to the backup database. A growth-only
   // deployment has nothing to sync, so it reports a deliberate skip rather than
-  // a failure: `vercel.json` is shared by every project, and a daily 503 would
+  // a failure: the daily sync job hits every project, and a daily 503 would
   // show up as a broken cron and hide real sync failures.
   if (!config.isBackup && !config.isPrimary) {
     return {
