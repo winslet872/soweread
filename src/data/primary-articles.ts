@@ -10,6 +10,12 @@ import type { PrimaryArticle } from "@/lib/growth/primary-articles";
  */
 export const primaryArticles: PrimaryArticle[] = [
   {
+    "title": "台灣豬肉全解析：黑豬、白豬、紅豬差在哪？一文看懂LYD豬與本土六堆黑豬的美味秘密",
+    "url": "https://soweread.com/taiwan-pork-black-white-red-pigs/",
+    "datePublished": "2026-12-08",
+    "group": "food-production"
+  },
+  {
     "title": "豬肉油花怎麼養出來？揭秘台灣「種豬選美」科技檢定與現代配方飼料大公開",
     "url": "https://soweread.com/pig-marbling-breeding-and-feed/",
     "datePublished": "2026-12-01",

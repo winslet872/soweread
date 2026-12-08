@@ -10,6 +10,12 @@ import type { PrimaryArticle } from "@/lib/growth/primary-articles";
  */
 export const primaryArticlesEn: PrimaryArticle[] = [
   {
+    "title": "Black, White and Red Pigs: What Sets Taiwan's Pork Apart, from LYD Crossbreds to Native Liudui Black Pigs",
+    "url": "https://soweread.com/en/taiwan-pork-black-white-red-pigs/",
+    "datePublished": "2026-12-08",
+    "group": "food-production"
+  },
+  {
     "title": "How Is Pork Marbling Raised? Inside Taiwan's “Breeding-Pig Pageants” and Modern Feed Formulas",
     "url": "https://soweread.com/en/pig-marbling-breeding-and-feed/",
     "datePublished": "2026-12-01",
