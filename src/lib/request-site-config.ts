@@ -1,25 +1,30 @@
 import "server-only";
 
-import { headers } from "next/headers";
 import { getSiteConfig, type SiteConfig } from "./site-config";
 
 /**
- * Resolve the site config for the current request.
+ * Site config for the static knowledge-site build.
  *
- * With `SITE_ROLE_RESOLUTION=env` (two separate Vercel Projects) the role is
- * fixed by env vars and no dynamic API is touched, so pages stay statically
- * renderable exactly as before.
+ * The site is exported as plain HTML (`output: "export"`), so every page is
+ * rendered once, by `next build`, and there is no request to read a host from.
+ * The role therefore has to come from the build environment, and it has to be
+ * a healthy growth role: this build only knows how to produce the growth site.
  *
- * With `SITE_ROLE_RESOLUTION=host` (one Vercel Project serving both the growth
- * and the backup domain) the role has to come from the request `Host` header,
- * which opts the caller into dynamic rendering.
+ * Anything else stops the build instead of quietly exporting an empty or
+ * wrong-role site that would then be deployed as is.
  */
-export async function getRequestSiteConfig(): Promise<SiteConfig> {
-  if (process.env.SITE_ROLE_RESOLUTION !== "host") {
-    return getSiteConfig();
+export async function getGrowthSiteConfig(): Promise<SiteConfig> {
+  const config = getSiteConfig();
+
+  if (!config.isGrowth || !config.canServeGrowthContent) {
+    const issues = config.issues.length ? ` Issues: ${config.issues.join("; ")}` : "";
+    throw new Error(
+      `The static build serves only the growth knowledge site, but the build environment ` +
+        `resolves to role "${config.siteRole}" (canServeGrowthContent=${config.canServeGrowthContent}). ` +
+        `Set SITE_ROLE_RESOLUTION=env, SITE_ROLE=growth, NEXT_PUBLIC_SITE_URL and the growth ` +
+        `database URL as build variables.${issues}`
+    );
   }
 
-  const headerList = await headers();
-  const host = headerList.get("x-forwarded-host") ?? headerList.get("host");
-  return getSiteConfig(process.env, { host });
+  return config;
 }

@@ -1,6 +1,5 @@
 import "server-only";
 
-import { cache } from "react";
 import { PrismaClient } from "@prisma/client";
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { databaseUrlKeyForRole, type ResolvedSiteRole } from "./site-config";
@@ -8,15 +7,12 @@ import { databaseUrlKeyForRole, type ResolvedSiteRole } from "./site-config";
 /**
  * The schema uses the Rust-free client (`engineType = "client"`), so every
  * PrismaClient needs a driver adapter. The Neon adapter talks to Neon over
- * WebSockets, which also keeps interactive transactions (WordPress sync) working.
+ * WebSockets.
  *
- * Cloudflare Workers forbid reusing a socket opened by one request in another
- * request, so on Workers a client lives for one request only: React `cache`
- * shares it within a server render, and route handlers simply get a fresh one.
- * In Node (next dev / next start) a process-wide client is reused as before.
+ * The site is a static export: the database is only read in Node, by
+ * `next build` (and `next dev`), never from Cloudflare. One client per
+ * connection string is reused for the whole process.
  */
-const isWorkers =
-  typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
 
 function createClient(connectionString: string): PrismaClient {
   return new PrismaClient({ adapter: new PrismaNeon({ connectionString }) });
@@ -26,11 +22,7 @@ const globalForPrisma = globalThis as unknown as {
   prismaByUrl?: Map<string, PrismaClient>;
 };
 
-const perRequestClient = cache((connectionString: string) => createClient(connectionString));
-
 function clientFor(connectionString: string): PrismaClient {
-  if (isWorkers) return perRequestClient(connectionString);
-
   if (!globalForPrisma.prismaByUrl) {
     globalForPrisma.prismaByUrl = new Map();
   }
@@ -41,14 +33,6 @@ function clientFor(connectionString: string): PrismaClient {
   const client = createClient(connectionString);
   globalForPrisma.prismaByUrl.set(connectionString, client);
   return client;
-}
-
-export function getPrisma(): PrismaClient {
-  const url = process.env.DATABASE_URL?.trim();
-  if (!url) {
-    throw new Error("DATABASE_URL is not set.");
-  }
-  return clientFor(url);
 }
 
 /**

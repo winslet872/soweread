@@ -16,10 +16,9 @@ const config = [
     ignores: [
       ".next/**",
       ".vercel/**",
-      // Cloudflare / OpenNext build output and generated binding types.
+      // Leftover OpenNext output and local wrangler state.
       ".open-next/**",
       ".wrangler/**",
-      "cloudflare-env.d.ts",
       "node_modules/**",
       "out/**",
       "dist/**",

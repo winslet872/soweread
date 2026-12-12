@@ -5,7 +5,12 @@ name: Growth content seed
 #
 # 為什麼要有這個流程：知識站頁面讀的是資料庫，合併 growth-content.ts 的 PR 之後
 # 線上不會自動更新；而本機通常沒有 DATABASE_URL。這裡沿用 growth.yml 已有的
-# repo secrets，不新增任何 secret。
+# repo secrets。
+#
+# 知識站是靜態輸出（docs/cloudflare-deploy.md）：頁面在建置時從資料庫產生，
+# 寫入資料庫後要重新建置才會上線。repo secret CF_DEPLOY_HOOK_URL 有設定時，
+# 寫入成功後會呼叫它觸發 Workers Builds 重建 main；沒設定就印出提醒，
+# 請到 Cloudflare 後台對 main 重新部署。
 #
 # 用法（Actions 頁 → Growth content seed → Run workflow）：
 #   1. 先用預設的 dry_run=true 跑一次：檢查內容檔引用完整性＋連線預檢（只讀）。
@@ -94,6 +99,18 @@ jobs:
         env:
           EXPECT_ENTITY: ${{ inputs.expect_entity }}
         run: node scripts/growth/db-preflight.mjs --expect-entity "$EXPECT_ENTITY"
+
+      - name: Rebuild the knowledge site
+        if: ${{ !inputs.dry_run }}
+        env:
+          CF_DEPLOY_HOOK_URL: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK_URL" ]; then
+            echo "::warning::已寫入資料庫，但線上頁面要重新建置才會更新。請到 Cloudflare → Workers → soweread → Deployments 對 main 重新部署（或設定 repo secret CF_DEPLOY_HOOK_URL 讓這一步自動觸發）。"
+            exit 0
+          fi
+          curl -fsS -X POST "$CF_DEPLOY_HOOK_URL" > /dev/null
+          echo "已觸發 Workers Builds 重新建置 main。"
 
       - name: Record experiment
         if: ${{ !inputs.dry_run && inputs.experiment_page != '' }}

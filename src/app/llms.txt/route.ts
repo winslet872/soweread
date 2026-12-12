@@ -1,21 +1,17 @@
 import { getGrowthKnowledge } from "@/lib/growth/knowledge";
 import { publishedArticles, publishedTopics } from "@/lib/growth/knowledge-core";
 
-export const dynamic = "force-dynamic";
+// Written to out/llms.txt at build time.
+export const dynamic = "force-static";
 
 /**
  * llms.txt for the growth knowledge site only.
  *
  * The primary site (soweread.com) is editorial/narrative content, not a
- * structured knowledge base, and is out of scope here — it gets nothing,
- * exactly as it does today (no llms.txt existed for either site before this
- * route).
+ * structured knowledge base, and is out of scope here.
  */
 export async function GET() {
   const { config, knowledge } = await getGrowthKnowledge();
-  if (!config.isGrowth || !config.canServeGrowthContent) {
-    return new Response("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex, follow" } });
-  }
 
   const baseUrl = config.canonicalBaseUrl;
   const topics = publishedTopics(knowledge);
@@ -45,10 +41,6 @@ ${baseUrl}/entities
 ${articleLines || "(none published)"}
 `;
 
-  return new Response(body, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
-    },
-  });
+  // A static file: Cloudflare serves it by extension, so only the body matters.
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

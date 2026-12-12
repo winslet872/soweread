@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { TopicPageView, topicMetadata, topicStaticParams } from "@/components/growth-pages/topic-page";
 
-// 英文版主題頁：與中文版共用同一個元件；ISR 策略同 src/app/topics/[slug]/page.tsx。
-export const revalidate = 3600;
+// 英文版主題頁：與中文版共用同一個元件，只差語系；建置方式同 src/app/(zh)/topics/[slug]/page.tsx。
+export const dynamicParams = false;
 export async function generateStaticParams() {
   return topicStaticParams("en");
 }
