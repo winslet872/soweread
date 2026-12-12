@@ -1009,9 +1009,9 @@ export const growthContent: GrowthKnowledge = {
         "產銷履歷是台灣的農產品驗證制度，要求業者在資訊管理系統中留存生產階段、作業時間、原料來源與出貨等紀錄，並須符合台灣良好農業規範（TGAP），由第三方驗證機構進行現場稽核。通過驗證的產品可標示 TAP 標章、追溯碼與驗證機構名稱。現行驗證要求依《產銷履歷農產品驗證基準》，而非已於民國 111-07-19 廢止的舊辦法。要查一項產品的產銷履歷，消費者可到產銷履歷農產品資訊網（taft.moa.gov.tw），輸入標籤上的追溯碼，或直接用手機掃描標籤上的二維條碼，即可查到該批產品的農產品經營者名稱、驗證品項、驗證機構，以及驗證證書的有效期間。產銷履歷（TAP）與有機標章是兩套不同的驗證制度：TAP 驗證的是「生產過程有沒有留下可追溯的紀錄、是否符合 TGAP」，並不要求栽培或飼養方式達到有機農業促進法所定義的有機規範；有機農產品標章則是依該法第 3 條第 6 款定義、第 20 條第 1 項規定只有經驗證合格才能使用的標章，兩者驗證基準、法源與標章圖樣都不同，一項農產品可以只取得其中一種驗證，也可以兩種都取得。",
       canonicalUrl: "https://taft.moa.gov.tw/",
       publicationStatus: "published",
-      seoTitle: "產銷履歷（TAP）認證：怎麼查詢，以及跟有機標章的差別",
+      seoTitle: "TAP 標章是什麼？產銷履歷認證的意義、查詢方式與有機標章差別",
       seoDescription:
-        "產銷履歷的紀錄要求、第三方稽核機制與標章內容，教你怎麼用追溯碼或掃碼查詢，以及 TAP 認證與有機標章這兩套驗證制度的差別。",
+        "TAP 是台灣產銷履歷農產品的驗證標章，代表生產紀錄可追溯、符合台灣良好農業規範（TGAP），並經第三方驗證機構稽核。輸入追溯碼或掃 QR code 就能查到生產者與證書效期；它和有機標章是兩套不同的制度。",
       reviewedAt: null,
       dateModified: "2026-09-28",
       topicSlugs: ["food-production"],
@@ -1134,7 +1134,8 @@ export const growthContent: GrowthKnowledge = {
       canonicalUrl: null,
       publicationStatus: "published",
       seoTitle: "食品過敏原標示：台灣強制標示的 11 項過敏原",
-      seoDescription: "台灣自 109 年 7 月起強制標示的 11 項過敏原清單、法源依據與生效日期。",
+      seoDescription:
+        "台灣自 109 年 7 月 1 日起強制標示的 11 項過敏原：甲殼類、芒果、花生、牛奶與羊奶、蛋、堅果類、芝麻、含麩質之穀物、大豆、魚類，以及亞硫酸鹽類，附法源依據。",
       reviewedAt: null,
       dateModified: "2026-09-08",
       topicSlugs: ["food-labeling"],
