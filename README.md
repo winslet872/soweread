@@ -3,23 +3,19 @@
 以食品安全、營養科學與飲食標示為核心的知識整理站：每則名詞標明定義、適用範圍與可追溯的來源，並區分已知、推論與仍有爭議的部分。
 
 - 線上網站：<https://knowledge.soweread.com>
-- 主站（WordPress）：<https://soweread.com>
+- 主站（Astro 靜態網站）：<https://soweread.com>
 
 ## 技術組成
 
 | 項目 | 使用 |
 |---|---|
-| 框架 | Next.js 16（App Router） |
-| 執行環境 | Cloudflare Workers（[OpenNext Cloudflare](https://opennext.js.org/cloudflare)），Worker 名稱 `soweread` |
-| 資料庫 | Neon PostgreSQL，Prisma（Rust-free client + `@prisma/adapter-neon`） |
-| 快取 | R2 `soweread-opennext-cache`、D1 `soweread-tag-cache`、Durable Object 佇列 |
-| 圖片上傳 | R2 `soweread-uploads`（`images.soweread.com`） |
-| 部署 | Workers Builds：推到 `main` 自動建置並部署 |
-| 排程 | GitHub Actions（成長報告、主站文章索引同步、WordPress 同步） |
+| 框架 | Next.js 16（App Router），`output: "export"` 純靜態輸出 |
+| 託管 | Cloudflare Workers 靜態資產，Worker 名稱 `soweread`（請求不執行伺服器程式） |
+| 資料庫 | Neon PostgreSQL，Prisma（Rust-free client + `@prisma/adapter-neon`），只在建置時讀取 |
+| 部署 | Workers Builds：推到 `main` 自動建置並部署；資料庫內容更新後要重新建置 |
+| 排程 | GitHub Actions（成長報告、主站文章索引同步） |
 
-同一份程式碼可擔任 primary／growth／backup 三種角色（`SITE_ROLE`）；目前線上只有 growth（知識站）。
-
-> 2026-12-06 起由 Vercel 搬到 Cloudflare Workers。
+> 2026-12-06 起由 Vercel 搬到 Cloudflare Workers；2026-12-12 起改為純靜態輸出，後台與 `/api/*` 已移除。
 
 ## 本機開發
 
@@ -31,10 +27,10 @@ npm run test:backup  # 單元測試
 npm run lint
 ```
 
-在 Workers 執行環境預覽（變數放 `.dev.vars`）：
+建置靜態網站並用 Workers 本機預覽（建置變數見 [.env.production.example](.env.production.example)）：
 
 ```powershell
-npm run cf:preview
+npm run cf:preview   # npm run build（輸出到 out/）後 wrangler dev
 ```
 
 ## 文件

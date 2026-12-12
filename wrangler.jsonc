@@ -1,77 +1,39 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "soweread",
-	"main": ".open-next/worker.js",
+	// The knowledge site is a static export (`next build` → out/). Every URL that
+	// matches a file is served straight from Workers static assets: no Worker
+	// code runs, so there is no CPU limit to hit and no request quota is used.
+	// worker/index.js only sees URLs with no file, and answers them with 404.html.
+	"main": "worker/index.js",
 	"compatibility_date": "2026-12-01",
-	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {
-		"directory": ".open-next/assets",
-		"binding": "ASSETS"
+		"directory": "./out",
+		"binding": "ASSETS",
+		// /entities/glyphosate is served from entities/glyphosate.html.
+		"html_handling": "auto-trailing-slash",
+		// Any URL without a file gets out/404.html with status 404.
+		"not_found_handling": "404-page"
 	},
+	// The site is only served on knowledge.soweread.com (Custom Domain). The
+	// workers.dev address used to 308 to it from Next's proxy, which no longer
+	// runs, so the address is switched off instead. Preview URLs stay on for the
+	// per-branch versions that Workers Builds uploads.
+	"workers_dev": false,
+	"preview_urls": true,
 	"observability": {
 		"enabled": true
-	},
-	// Runtime variables for the growth site (knowledge.soweread.com). They live
-	// here, not in the dashboard, because `wrangler deploy` replaces dashboard
-	// plain-text vars on every deploy (secrets are kept). Keep them identical to
-	// the Workers Builds *build* variables: pages are prerendered at build time.
-	// Secrets (DATABASE_URL, GROWTH_DATABASE_URL, DATABASE_DIRECT_URL,
-	// SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD) are set in the dashboard.
-	// Local `wrangler dev` overrides these with .dev.vars.
-	"vars": {
-		"SITE_ROLE_RESOLUTION": "env",
-		"SITE_ROLE": "growth",
-		"NEXT_PUBLIC_SITE_URL": "https://knowledge.soweread.com",
-		"PRIMARY_SITE_URL": "https://soweread.com",
-		"GROWTH_ENFORCE_CANONICAL_HOST": "true",
-		"NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-FSYTV0011X",
-		"UPLOADS_PUBLIC_URL": "https://images.soweread.com"
-	},
-	"services": [
-		{
-			// Self-reference used by OpenNext for ISR revalidation; must match "name".
-			"binding": "WORKER_SELF_REFERENCE",
-			"service": "soweread"
-		}
-	],
-	"r2_buckets": [
-		{
-			// ISR / data cache (pages with `revalidate`, revalidatePath).
-			"binding": "NEXT_INC_CACHE_R2_BUCKET",
-			"bucket_name": "soweread-opennext-cache"
-		},
-		{
-			// Admin image uploads (replaces Vercel Blob). Serve it publicly through
-			// a custom domain or r2.dev and put that URL in UPLOADS_PUBLIC_URL.
-			"binding": "UPLOADS_BUCKET",
-			"bucket_name": "soweread-uploads"
-		}
-	],
-	"d1_databases": [
-		{
-			// Tag cache so revalidatePath() invalidates cached pages.
-			"binding": "NEXT_TAG_CACHE_D1",
-			"database_name": "soweread-tag-cache",
-			"database_id": "cdd59b0a-4b25-4788-b233-f45c51081387"
-		}
-	],
-	"durable_objects": {
-		"bindings": [
-			{
-				// Queue for time-based revalidation (`export const revalidate = 3600`).
-				"name": "NEXT_CACHE_DO_QUEUE",
-				"class_name": "DOQueueHandler"
-			}
-		]
 	},
 	"migrations": [
 		{
 			"tag": "v1",
 			"new_sqlite_classes": ["DOQueueHandler"]
+		},
+		{
+			// OpenNext's ISR revalidation queue. The static export has no ISR, so
+			// the class and its stored queue are deleted.
+			"tag": "v2",
+			"deleted_classes": ["DOQueueHandler"]
 		}
-	],
-	"images": {
-		// next/image optimization through Cloudflare Images.
-		"binding": "IMAGES"
-	}
+	]
 }

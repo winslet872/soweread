@@ -11,8 +11,6 @@ import { growthOpenGraph, IN_LANGUAGE, languageAlternates } from "@/lib/growth/l
 import { localizeKnowledge } from "@/lib/growth/localize";
 import { groupPrimaryArticles } from "@/lib/growth/primary-articles";
 
-export const dynamic = "force-dynamic";
-
 const TITLE = "Articles on So We Read";
 const DESCRIPTION =
   "Long-form articles published in English on So We Read (soweread.com/en/), grouped by subject with dates. Titles and links only; read them on So We Read.";

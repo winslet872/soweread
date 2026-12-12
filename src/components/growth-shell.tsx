@@ -33,8 +33,8 @@ export function GrowthShell({
   const switchHref = alternateHref ?? localePath(otherLocale, "/");
 
   return (
-    // 根 layout 的 <html lang> 是全站共用的 zh-Hant；英文頁在最外層容器上
-    // 宣告 lang="en"，讓螢幕閱讀器與瀏覽器用英文處理整頁內容。
+    // <html lang> 由兩個根 layout 各自寫死（app/(zh)、app/en）；這裡的 lang
+    // 只是重複宣告，讓單獨抽出這個容器的工具也讀得到語系。
     <div className="growth-shell" lang={locale === "en" ? "en" : undefined}>
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link rel="stylesheet" href={FONT_STYLESHEET} precedence="default" />

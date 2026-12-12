@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { getContent, getPublishedPosts } from "@/lib/content";
 import { growthContentEn } from "@/data/growth-content-en";
 import { getGrowthKnowledge } from "@/lib/growth/knowledge";
 import { HREFLANG, localePath } from "@/lib/growth/locale";
@@ -11,24 +10,14 @@ import {
   siteLastModified,
   topicLastModified,
 } from "@/lib/growth/knowledge-core";
-import { getRequestSiteConfig } from "@/lib/request-site-config";
+import { getGrowthSiteConfig } from "@/lib/request-site-config";
 
-export const dynamic = "force-dynamic";
+// Written to out/sitemap.xml at build time.
+export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const config = await getRequestSiteConfig();
-
-  // The WordPress mirror is never submitted for indexing, and an unresolved
-  // host gets nothing at all.
-  if (!config.sitemapEnabled) {
-    return [];
-  }
-
-  if (config.isGrowth) {
-    return growthSitemap(config.canonicalBaseUrl);
-  }
-
-  return primarySitemap(config.primarySiteUrl);
+  const config = await getGrowthSiteConfig();
+  return growthSitemap(config.canonicalBaseUrl);
 }
 
 // Unknown dates omit lastmod rather than claim "now"; see latestDate().
@@ -90,32 +79,4 @@ async function growthSitemap(baseUrl: string): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     })),
   ];
-}
-
-async function primarySitemap(siteUrl: string): Promise<MetadataRoute.Sitemap> {
-  const [posts, content] = await Promise.all([getPublishedPosts(), getContent()]);
-
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: siteUrl, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
-    { url: `${siteUrl}/blog`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-    { url: `${siteUrl}/story`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
-    { url: `${siteUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.4 },
-    { url: `${siteUrl}/privacy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-  ];
-
-  const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.contentUpdatedAt ?? post.updatedAt ?? post.publishedAt),
-    changeFrequency: "weekly",
-    priority: post.featured ? 0.9 : 0.7,
-  }));
-
-  const categoryRoutes: MetadataRoute.Sitemap = content.categories.map((cat) => ({
-    url: `${siteUrl}/categories/${cat.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.6,
-  }));
-
-  return [...staticRoutes, ...postRoutes, ...categoryRoutes];
 }

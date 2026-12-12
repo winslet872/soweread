@@ -1,28 +1,18 @@
 import type { NextConfig } from "next";
-import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-// Public host of the R2 uploads bucket (custom domain or r2.dev), e.g.
-// https://images.soweread.com. Must be set at build time for next/image.
-const uploadsHost = (() => {
-  try {
-    return process.env.UPLOADS_PUBLIC_URL ? new URL(process.env.UPLOADS_PUBLIC_URL).hostname : null;
-  } catch {
-    return null;
-  }
-})();
-
+// The knowledge site is a static export: `next build` writes every page to
+// out/ as plain HTML, and Cloudflare serves those files as Workers static
+// assets without running any server code. See docs/cloudflare-deploy.md.
 const nextConfig: NextConfig = {
+  output: "export",
   reactStrictMode: true,
-  images: {
-    remotePatterns: [
-      // The Vercel Blob host was dropped on 2026-12-06: a scan of every text and
-      // jsonb column in the growth database found no Blob URLs to keep serving.
-      ...(uploadsHost ? [{ protocol: "https" as const, hostname: uploadsHost }] : []),
-    ],
+  // No image optimizer runs behind a static export.
+  images: { unoptimized: true },
+  experimental: {
+    // Two root layouts, app/(zh) and app/en, so the 404 page is its own document
+    // (app/global-not-found.tsx); the export writes it to out/404.html.
+    globalNotFound: true,
   },
 };
 
 export default nextConfig;
-
-// Lets `next dev` read Cloudflare bindings (R2, D1) via getCloudflareContext().
-initOpenNextCloudflareForDev();

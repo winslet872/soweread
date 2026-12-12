@@ -1,147 +1,163 @@
 # 部署到 Cloudflare Workers
 
-2026-12 起網站從 Vercel 搬到 Cloudflare Workers（Vercel 帳號因用量被暫停，回 `402 DEPLOYMENT_DISABLED`）。
-Next.js 透過 [OpenNext Cloudflare 轉接器](https://opennext.js.org/cloudflare) 跑在 Workers 上；資料庫仍是 Neon。
+知識站 `https://knowledge.soweread.com` 由 Cloudflare Worker `soweread` 服務。
+2026-12-12 起是**純靜態網站**：`next build` 以 `output: "export"` 把每一頁輸出成 HTML 檔，Cloudflare 直接把檔案當成 Workers 靜態資產送出，請求進來時不執行任何伺服器程式。做法和主站 soweread.com（Astro 靜態網站）一樣。
 
-## 現況（2026-12-06 完成上線）
+## 架構
 
-`https://knowledge.soweread.com` 已由 Worker `soweread` 服務，Vercel 不再參與。
-
-上線後實測：
-
-- `/api/health`：`role: growth`、`configIssues: 0`、`canonicalBaseUrl: https://knowledge.soweread.com`、`databaseUrlKey: GROWTH_DATABASE_URL`
-- `/`、`/en`、`/entities` 各列出 22 則名詞；詞條頁、議題頁、`/reading`、`sitemap.xml`、`robots.txt` 皆 200；`/blog` 404（growth 預期行為）
-- 主站 `soweread.com`（WordPress）不受影響
-
-| 資源 | 名稱 | 備註 |
-|---|---|---|
-| Worker | `soweread` | workers.dev：`soweread.linda-a65.workers.dev`（非正式網域會 308 到正式網域） |
-| 自訂網域 | `knowledge.soweread.com` | Worker Custom Domain，Production；原指向 Vercel 的 CNAME 已刪除 |
-| R2 | `soweread-opennext-cache` | ISR 快取 |
-| R2 | `soweread-uploads` | 後台圖片上傳；公開網域 `images.soweread.com` |
-| D1 | `soweread-tag-cache` | revalidatePath 標籤快取 |
-| Workers Builds | 連接 `winslet872/soweread` | `main` 自動部署；其他分支只上傳預覽版本（`opennextjs-cloudflare upload`） |
-
-相關 PR：#39（搬遷主體）、#40（執行時變數移入 `wrangler.jsonc`）。
-
-尚未補：`GROWTH_SITE_VERIFICATION`（Search Console meta tag token）。
-
-### 上線過程踩到的坑
-
-- **只設建置變數，執行時會跑成 primary 角色**：第一次部署 `/api/health` 回 `role: primary`、詞條頁 404。非機密的執行時變數要寫在 `wrangler.jsonc` 的 `vars`（#40）。
-- **建置時沒有資料庫，首頁會是空的**：`/`、`/en` 沒有 `revalidate`，建置時就固定。建置變數必須有 `DATABASE_URL`、`GROWTH_DATABASE_URL`（Secret），改完要重新建置。
-- **後台新增變數要按頁面底部的 Save**，否則不會存。
-- **`wrangler secret bulk` 被拒**：推送非 main 分支會產生「已上傳未部署」的預覽版本，此時要改用 `wrangler versions secret bulk`，下次部署會帶上。
-
-## 架構對照
-
-| 用途 | Vercel 時期 | Cloudflare |
-|---|---|---|
-| 執行環境 | Vercel Functions | Worker `soweread`（`wrangler.jsonc`） |
-| 資料庫 | Neon（Prisma 原生引擎） | Neon（Prisma `engineType = "client"` + `@prisma/adapter-neon`） |
-| 後台圖片上傳 | Vercel Blob | R2 bucket `soweread-uploads`（綁定 `UPLOADS_BUCKET`） |
-| ISR 頁面快取 | Vercel 內建 | R2 `soweread-opennext-cache` + D1 `soweread-tag-cache` + Durable Object 佇列 |
-| 每日 WordPress 同步 | `vercel.json` cron | GitHub Actions `.github/workflows/wordpress-sync.yml` |
-| 圖片最佳化（next/image） | Vercel | Cloudflare Images（綁定 `IMAGES`） |
-
-打包後壓縮約 2.8 MB，Workers 免費方案上限 3 MB；若再加大量相依套件超過上限，需改用 Workers 付費方案（US$5/月，上限 10 MB）。
-
-## 一次性設定
-
-### 1. 建立 Cloudflare 資源
-
-在 Cloudflare 後台建立（或登入 `npx wrangler login` 後用指令）：
-
-```powershell
-npx wrangler r2 bucket create soweread-opennext-cache
-npx wrangler r2 bucket create soweread-uploads
-npx wrangler d1 create soweread-tag-cache
+```
+GitHub main ──push──▶ Workers Builds
+                       │ npm run build
+                       │   next build（連 Neon 讀知識庫，產生 out/）
+                       │   scripts/flatten-export-segments.mjs
+                       │ npx wrangler deploy
+                       ▼
+                     Worker soweread
+                       ├─ out/ 的檔案（靜態資產）：所有頁面、sitemap.xml、robots.txt、llms.txt、_next/static
+                       └─ worker/index.js：只處理找不到檔案的網址，回 out/404.html（狀態 404）
 ```
 
-（2026-12-06 已建立；D1 ID 已寫入 `wrangler.jsonc`。）
+| 項目 | 現況 |
+|---|---|
+| 頁面產生 | 建置時一次產生。`next build` 路由表裡公開頁全部是 ○（Static）或 ●（SSG），不可以有 ƒ（Dynamic） |
+| 網址對應 | `/entities/glyphosate` → `out/entities/glyphosate.html`（`html_handling: auto-trailing-slash`；結尾多一個 `/` 會 307 到無斜線版） |
+| `<html lang>` | 兩個根 layout 各自寫死：`src/app/(zh)/layout.tsx` 是 `zh-Hant-TW`，`src/app/en/layout.tsx` 是 `en` |
+| 404 | `src/app/global-not-found.tsx`（中英雙語）→ `out/404.html`，由 `not_found_handling: "404-page"` 送出 |
+| 快取標頭 | `public/_headers`：`/_next/static/*` 一年 immutable；HTML 用 Cloudflare 預設（ETag 驗證） |
+| 資料庫 | Neon，只在建置時讀。資料庫連不上或是空的，建置會**失敗**，不會部署空網站（`src/lib/growth/knowledge.ts`） |
+| 角色 | 建置環境必須解析成健康的 growth 角色，否則建置失敗（`src/lib/request-site-config.ts` 的 `getGrowthSiteConfig`） |
+| 自訂網域 | Worker Custom Domain `knowledge.soweread.com`（Production） |
+| workers.dev | 關閉（`workers_dev: false`）。原本由 Next 的 proxy 308 到正式網域，靜態網站沒有 proxy 了，所以直接關掉；分支預覽網址（`preview_urls`）保留 |
 
-### 2. 讓 `soweread-uploads` 可公開讀取
+### 為什麼改成純靜態（2026-12-12）
 
-R2 → `soweread-uploads` → Settings → Custom Domains：已綁定 `images.soweread.com`（2026-12-06）。
-這個網址就是下面的 `UPLOADS_PUBLIC_URL`。
+改版前用 OpenNext 讓 Next.js 伺服器跑在 Worker 裡，每個請求都要執行 Worker：Next 的 proxy、路由、R2 快取讀取，冷啟動時還要載入 Next 伺服器模組。
+Workers 免費方案每次請求 CPU 上限 10 ms，首頁一次請求用了 17 ms，整站變成 503（error 1102）。被中斷的 isolate 接著出現 `components.ComponentMod.handler is not a function` 等模組載入錯誤，`/robots.txt`、`/api/health` 回 500。
+另一個加重因素是 commit 777adae 在根 layout 用 `headers()` 讀語系，讓全站變成每次請求即時渲染，詞條頁的 `revalidate = 3600` 快取也跟著失效。
 
-### 3. 連接 GitHub（Workers Builds）
+改成靜態資產後：
 
-Workers & Pages → Create → Import a repository → `winslet872/soweread`：
+- 頁面請求完全不執行 Worker 程式，沒有 CPU 上限的問題，也不計入 Workers 每日 10 萬次請求額度（靜態資產請求免費、不限量）
+- 沒有打包大小上限的問題（OpenNext 打包後 2.8 MB，免費方案上限 3 MB）
+- 不再需要 R2 快取、D1 標籤快取和 Durable Object 佇列
 
-- Production branch：`main`
-- Build command：`npx opennextjs-cloudflare build`
-- Deploy command：`npx opennextjs-cloudflare deploy`
+代價（已移除，git 歷史保留，最後一版是 commit 9c8ed3a）：
 
-`deploy` 會自動建立 D1 的 `revalidations` 資料表並上傳預先渲染的頁面快取。
+- 後台 `/admin`（文章與分類管理，只管 growth 資料庫裡 0 筆的 `Post`／`Category`）
+- `/api/upload`（R2 圖片上傳）、`/api/sync/wordpress`、`/api/auth/logout`、`/api/health`、`/status`
+- `src/proxy.ts`（角色路徑隔離、正式網域 308、`x-site-lang`）
+- primary 角色頁面：`/blog`、`/categories`、`/story`、`/contact`、`/privacy`、`/rss.xml`（growth 角色本來就回 404）
+- ISR：內容更新要重新建置（見下方「內容更新」）
 
-### 4. 環境變數：建置與執行兩邊都要填
+## 內容更新：一定要重新建置
 
-首頁等頁面在**建置時**就預先渲染，`SITE_ROLE` 等角色變數若只在執行環境設定，預先渲染出來的會是錯誤角色的頁面。
-所以要分兩處設定：
+頁面在建置時從資料庫產生，所以：
 
-- **建置時**：Settings → Build → Variables and secrets（下表「建置」欄打勾的都要填）
-- **執行時、不含密碼的變數**：寫在 `wrangler.jsonc` 的 `vars`，隨程式碼部署。**不要**在後台的 Runtime variables 手動加一般變數：每次 `wrangler deploy` 都會用設定檔覆蓋掉。
-- **執行時的密碼與連線字串**：Settings → Runtime variables and secrets，類型選 **Secret**（部署時會保留）
+| 改了什麼 | 線上怎麼更新 |
+|---|---|
+| 程式碼、`src/data/primary-articles*.ts`（主站文章索引同步 PR） | 合併到 `main`，Workers Builds 自動重建 |
+| growth 資料庫內容（`Growth content seed` workflow 寫入） | workflow 寫入後的「Rebuild the knowledge site」步驟呼叫 Deploy Hook 重建 `main` |
+| 其他直接改資料庫的情況 | 到 Workers → `soweread` → Deployments 對 `main` 重新部署，或手動呼叫 Deploy Hook |
 
-growth 知識站（`knowledge.soweread.com`）的一組範例：
+Deploy Hook 設定（一次性）：Workers → `soweread` → Settings → Builds → Deploy Hooks → 新增，分支選 `main`。
+把產生的網址存成 GitHub repo secret `CF_DEPLOY_HOOK_URL`。網址本身就是憑證，外洩的話刪掉重建即可。
+沒設定這個 secret 時，workflow 會留下警告，提醒手動重新部署。
 
-| 變數 | 值 | 建置 | 執行 |
-|---|---|:-:|:-:|
-| `SITE_ROLE_RESOLUTION` | `env` | ✓ | ✓ |
-| `SITE_ROLE` | `growth` | ✓ | ✓ |
-| `NEXT_PUBLIC_SITE_URL` | `https://knowledge.soweread.com` | ✓ | ✓ |
-| `PRIMARY_SITE_URL` | `https://soweread.com` | ✓ | ✓ |
-| `GROWTH_ENFORCE_CANONICAL_HOST` | `true` | ✓ | ✓ |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | `G-FSYTV0011X` | ✓ | ✓ |
-| `GROWTH_SITE_VERIFICATION` | Search Console meta tag token | ✓ | ✓ |
-| `UPLOADS_PUBLIC_URL` | `https://images.soweread.com` | ✓ | ✓ |
-| `DATABASE_URL` | growth Neon pooled URL | ✓ | ✓（Secret） |
-| `GROWTH_DATABASE_URL` | 同上（pooled） | ✓ | ✓（Secret） |
-| `DATABASE_DIRECT_URL` | growth Neon direct URL | | ✓（Secret） |
-| `SESSION_SECRET`、`ADMIN_EMAIL`、`ADMIN_PASSWORD` | 同 Vercel 時期 | | ✓（Secret） |
+## growth 管線（不受影響）
 
-growth **不要**設 `CRON_SECRET`、`WORDPRESS_API_URL`、`BACKUP_DATABASE_URL`、`GROWTH_SITE_URL`、`BACKUP_SITE_URL`（同 `docs/vercel-deployment-roles.md` §2.1）。
-完整清單與各角色說明見 `.env.production.example`；值從原本的 Vercel 專案設定抄過來即可。
-不再需要 `BLOB_READ_WRITE_TOKEN`。
+`.github/workflows/growth.yml`、`growth-geo.yml` 直接讀寫 Neon、呼叫 Google／Gemini API，不經過網站。
+唯一會連網站的是週報的收錄檢查：它讀線上的 `robots.txt` 和 `sitemap.xml`，兩者都仍由建置產生、格式不變。
 
-### 5. 網域
+## Workers Builds 設定
 
-Worker `soweread` → Domains → Add Domain → 選 zone `soweread.com` → 子網域填 `knowledge`（**不可留空**，留空會綁到主站 `soweread.com` 本身）→ Production。
-若已有同名 DNS 紀錄（例如原本指向 Vercel 的 CNAME），要先到 DNS 刪除，否則會被拒絕。
+Workers & Pages → `soweread` → Settings → Builds（連接 `winslet872/soweread`）：
 
-### 6. 每日 WordPress 同步
+| 欄位 | 值 |
+|---|---|
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Non-production branch deploy command | `npx wrangler versions upload` |
 
-GitHub `winslet872/soweread` → Settings → Secrets and variables → Actions：
+（OpenNext 時期是 `npx opennextjs-cloudflare build`／`deploy`，改版後要換成上表。）
 
-- Secret `CRON_SECRET`：與 Worker 的 `CRON_SECRET` 相同
-- Variable `WORDPRESS_SYNC_URL`：負責同步的那個部署的 `/api/sync/wordpress` 完整網址
+### 建置變數
 
-目前只有 growth 站，**不需要設定**：兩個值都沒設時排程會直接略過（不會每天報錯）。日後開 primary／backup 部署才需要填。
-可在 Actions 頁面手動執行一次「WordPress sync」確認。
+全部設在 Settings → Build → Variables and secrets。執行時不跑任何程式，所以 Worker 的 Runtime variables／secrets 都不再被讀取，可以刪除。
 
-## 舊的 Vercel Blob 圖片：不需遷移（2026-12-06 確認）
+| 變數 | 值 |
+|---|---|
+| `SITE_ROLE_RESOLUTION` | `env` |
+| `SITE_ROLE` | `growth` |
+| `NEXT_PUBLIC_SITE_URL` | `https://knowledge.soweread.com` |
+| `PRIMARY_SITE_URL` | `https://soweread.com` |
+| `GROWTH_ENFORCE_CANONICAL_HOST` | `true`（建置時只影響設定檢查，沒有轉址） |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | `G-FSYTV0011X` |
+| `GROWTH_SITE_VERIFICATION` | Search Console meta tag token（尚未設定） |
+| `DATABASE_URL`、`GROWTH_DATABASE_URL` | growth Neon pooled URL（Secret） |
 
-掃描 growth 資料庫所有 text、varchar、jsonb 欄位（含 `Post.content`、`Post.coverImage`），沒有任何 `*.public.blob.vercel-storage.com` 網址；
-`Post` 表在 growth 資料庫為 0 筆，Blob 上傳只發生在已不存在的 `soweread-backup` 專案。
-因此 `next.config.ts` 已移除 Vercel Blob 圖片網域，往後上傳一律進 R2 `soweread-uploads`。
+不需要了：`UPLOADS_PUBLIC_URL`、`DATABASE_DIRECT_URL`（只有 Prisma CLI 與 GitHub Actions 用）、`SESSION_SECRET`、`ADMIN_EMAIL`、`ADMIN_PASSWORD`、`CRON_SECRET`。
+完整說明見 `.env.production.example`。
 
-## 本機開發與預覽
+## 本機建置與預覽
 
-- 一般開發照舊：`npm run dev`（`next.config.ts` 會模擬 R2／D1 綁定）。
-- 在 Workers 執行環境預覽：把變數寫進 `.dev.vars`（已列入 .gitignore），然後
+```powershell
+npm run build        # next build → out/，再補齊 RSC 預取檔名
+npm run cf:preview   # build 後用 wrangler dev 在 http://127.0.0.1:8787 預覽
+```
 
-  ```powershell
-  npm run cf:preview
-  ```
+建置需要上面的建置變數（`DATABASE_URL` 可放 `.env.local`）。沒有資料庫時可設 `GROWTH_CONTENT_SOURCE=module` 改用 `src/data/growth-content.ts`（或 `npm run dev:growth` 跑開發伺服器）。
 
-- Windows 上 OpenNext 打包需要建立符號連結：要開啟「開發人員模式」或改用 WSL；正式建置在 Cloudflare 的 Linux 上進行，不受影響。
+### `scripts/flatten-export-segments.mjs`
+
+Next 16 靜態輸出把每頁的 RSC 預取檔寫在巢狀資料夾（`entities/glyphosate/__next.!KHpoKQ/entities/$d$slug/__PAGE__.txt`），但瀏覽器端路由是用點號連接的平面檔名去要（`entities/glyphosate/__next.!KHpoKQ.entities.$d$slug.__PAGE__.txt`）。
+不補的話，每個站內連結的預取都會 404，而 404 會執行 Worker。這個腳本在 `npm run build` 最後把巢狀檔案複製成平面檔名。升級 Next 後若輸出格式改變，腳本會在找得到資料夾卻沒有檔案時報錯。
+
+## 部署後驗證
+
+```powershell
+foreach ($p in "/", "/en", "/entities/glyphosate", "/robots.txt", "/sitemap.xml") { 1..20 | ForEach-Object { (curl.exe -s -o NUL -w "%{http_code}" "https://knowledge.soweread.com$p") } | Group-Object | ForEach-Object { "$p $($_.Name) x$($_.Count)" } }
+```
+
+```powershell
+npx wrangler tail soweread --format json
+```
+
+正常情況下頁面請求不會出現在 tail（沒有執行 Worker）；只有不存在的網址會出現，且 `outcome` 是 `ok`。
+
+## Cloudflare 資源
+
+| 資源 | 名稱 | 現況 |
+|---|---|---|
+| Worker | `soweread` | 靜態資產 + `worker/index.js` |
+| 自訂網域 | `knowledge.soweread.com` | Worker Custom Domain，Production |
+| R2 | `soweread-opennext-cache` | 已不使用（OpenNext ISR 快取），可刪除 |
+| R2 | `soweread-uploads` | 已不綁定；`images.soweread.com` 上既有的檔案仍可公開讀取 |
+| D1 | `soweread-tag-cache` | 已不使用，可刪除 |
+| Durable Object | `DOQueueHandler` | `wrangler.jsonc` 的 migration `v2` 刪除 |
+
+## 歷史紀錄
+
+### 2026-12-06：從 Vercel 搬到 Cloudflare（OpenNext）
+
+Vercel 帳號因用量被暫停（`402 DEPLOYMENT_DISABLED`），改用 [OpenNext Cloudflare](https://opennext.js.org/cloudflare) 跑在 Workers 上（PR #39、#40）。當時踩到的坑：
+
+- **只設建置變數，執行時會跑成 primary 角色**：非機密的執行時變數要寫在 `wrangler.jsonc` 的 `vars`。（靜態輸出後已無執行時變數。）
+- **建置時沒有資料庫，首頁會是空的**：建置變數必須有 `DATABASE_URL`、`GROWTH_DATABASE_URL`。（靜態輸出後改成直接讓建置失敗。）
+- **後台新增變數要按頁面底部的 Save**，否則不會存。
+- **`wrangler secret bulk` 被拒**：有「已上傳未部署」的預覽版本時要改用 `wrangler versions secret bulk`。
+
+舊的 Vercel Blob 圖片不需遷移（2026-12-06 確認）：growth 資料庫所有 text、varchar、jsonb 欄位都沒有 `*.public.blob.vercel-storage.com` 網址。
+
+### 2026-12-12：改成純靜態輸出
+
+見上方「為什麼改成純靜態」。
 
 ## Prisma 注意事項
 
-schema 改用 Rust-free client（`engineType = "client"`），**每個 `PrismaClient` 都必須帶 driver adapter**：
+schema 用 Rust-free client（`engineType = "client"`），**每個 `PrismaClient` 都必須帶 driver adapter**：
 
-- 網站程式：`src/lib/prisma.ts`（Workers 上每個請求各自建立用戶端）
+- 網站建置：`src/lib/prisma.ts`
 - Node 腳本：一律用 `prisma/create-client.mjs` 的 `createPrismaClient()`，不要直接 `new PrismaClient()`
 
-`prisma migrate`／`db push` 等 CLI 指令不受影響，照舊使用 `DATABASE_DIRECT_URL`。
+`prisma migrate`／`db push` 等 CLI 指令照舊使用 `DATABASE_DIRECT_URL`。

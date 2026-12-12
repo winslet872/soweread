@@ -8,7 +8,7 @@ name: Primary article index sync
 # 有變動就推到固定分支 automation/primary-index-sync 並開（或更新）PR。
 #
 # 為什麼是開 PR 而不是直接上線：計畫書 §8.2 要求公開發布經過 human review gate，
-# PR review 就是那道關卡（docs/growth-content-evaluation.md）。合併後 Vercel 照常部署。
+# PR review 就是那道關卡（docs/growth-content-evaluation.md）。合併後 Workers Builds 重新建置並部署。
 #
 # 只取標題、網址與發布日期，不取主站內文。
 #
@@ -75,6 +75,6 @@ jobs:
               --title "同步潤讀主站文章索引" \
               --body "排程讀取 soweread.com 的 /feed.xml 與 /en/feed.xml，重新產生 \`src/data/primary-articles.ts\` 與 \`primary-articles-en.ts\`（只含標題、網址與發布日期）。
 
-          請檢視 diff：新文章的分組若落在「其他」，到 \`scripts/build-primary-article-index.mjs\` 的 GROUP_RULES 補關鍵字。合併後 Vercel 會部署，/reading 與 /en/reading 隨之更新。" \
+          請檢視 diff：新文章的分組若落在「其他」，到 \`scripts/build-primary-article-index.mjs\` 的 GROUP_RULES 補關鍵字。合併後 Cloudflare Workers Builds 會重新建置，/reading 與 /en/reading 隨之更新。" \
               || { echo "::error::開 PR 失敗。請 repo 管理員到 Settings → Actions → General 開啟「Allow GitHub Actions to create and approve pull requests」，或手動從分支 $BRANCH 開 PR。"; exit 1; }
           fi
