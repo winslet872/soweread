@@ -13,7 +13,7 @@ export const primaryArticlesEn: PrimaryArticle[] = [
     "title": "Choosing Chicken for Lunar New Year: White-Cut Chicken, Soup or Capon",
     "url": "https://soweread.com/en/lunar-new-year-chicken-guide/",
     "datePublished": "2026-12-14",
-    "group": "other"
+    "group": "produce"
   },
   {
     "title": "Black, White and Red Pigs: What Sets Taiwan's Pork Apart, from LYD Crossbreds to Native Liudui Black Pigs",

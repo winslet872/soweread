@@ -13,7 +13,7 @@ export const primaryArticles: PrimaryArticle[] = [
     "title": "年菜怎麼挑雞：白斬雞、雞湯、閹雞各選哪一種",
     "url": "https://soweread.com/lunar-new-year-chicken-guide/",
     "datePublished": "2026-12-14",
-    "group": "other"
+    "group": "produce"
   },
   {
     "title": "台灣豬肉全解析：黑豬、白豬、紅豬差在哪？一文看懂LYD豬與本土六堆黑豬的美味秘密",
