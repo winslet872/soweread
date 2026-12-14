@@ -10,6 +10,12 @@ import type { PrimaryArticle } from "@/lib/growth/primary-articles";
  */
 export const primaryArticles: PrimaryArticle[] = [
   {
+    "title": "年菜怎麼挑雞：白斬雞、雞湯、閹雞各選哪一種",
+    "url": "https://soweread.com/lunar-new-year-chicken-guide/",
+    "datePublished": "2026-12-14",
+    "group": "other"
+  },
+  {
     "title": "台灣豬肉全解析：黑豬、白豬、紅豬差在哪？一文看懂LYD豬與本土六堆黑豬的美味秘密",
     "url": "https://soweread.com/taiwan-pork-black-white-red-pigs/",
     "datePublished": "2026-12-08",
@@ -88,7 +94,7 @@ export const primaryArticles: PrimaryArticle[] = [
     "group": "eating-out"
   },
   {
-    "title": "紅羽、黑羽土雞差在哪？土雞品種、口感與年菜挑選指南",
+    "title": "紅羽、黑羽土雞差在哪？台灣土雞品種與口感挑選指南",
     "url": "https://soweread.com/taiwan-native-chicken-guide/",
     "datePublished": "2026-09-11",
     "group": "produce"
