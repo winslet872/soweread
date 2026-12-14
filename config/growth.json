@@ -56,7 +56,7 @@
     { "id": "cite-d1", "cluster": "生產與認證", "query": "有機、產銷履歷與 CAS 認證有什麼不同？", "intent": "比較", "source": "growth-plan", "targetPages": ["https://knowledge.soweread.com/entities/organic-certification-mark", "https://knowledge.soweread.com/entities/tap-traceability"] },
     { "id": "cite-d2", "cluster": "生產與認證", "query": "平飼、放牧、豐富化籠飼與格子籠雞蛋有什麼不同？", "intent": "比較", "source": "growth-plan", "targetPages": ["https://knowledge.soweread.com/articles/egg-production-systems", "https://knowledge.soweread.com/entities/enriched-cage", "https://soweread.com/cage-free-egg-farming-systems/"] },
     { "id": "cite-d3", "cluster": "生產與認證", "query": "台灣的產銷履歷制度是什麼？可以怎麼查？", "intent": "操作方法", "source": "growth-plan", "targetPages": ["https://knowledge.soweread.com/entities/tap-traceability"] },
-    { "id": "cite-d4", "cluster": "生產與認證", "query": "台灣的 TAP 吉園圃標章代表什麼？", "intent": "定義", "source": "growth-plan", "targetPages": [] },
+    { "id": "cite-d4", "cluster": "生產與認證", "query": "台灣的 TAP 吉園圃標章代表什麼？", "intent": "定義", "source": "growth-plan", "targetPages": ["https://knowledge.soweread.com/entities/tap-traceability"] },
     { "id": "cite-e1", "cluster": "營養科學", "query": "什麼是超加工食品（UPF）？", "intent": "定義", "source": "growth-plan", "targetPages": ["https://knowledge.soweread.com/articles/ultra-processed-foods"] },
     { "id": "cite-e2", "cluster": "營養科學", "query": "反式脂肪跟飽和脂肪對健康的影響有什麼不同？", "intent": "比較", "source": "growth-plan", "targetPages": [] },
     { "id": "cite-e3", "cluster": "營養科學", "query": "精緻糖跟果糖對身體的影響一樣嗎？", "intent": "比較", "source": "growth-plan", "targetPages": [] },
