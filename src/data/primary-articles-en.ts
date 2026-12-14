@@ -34,7 +34,7 @@ export const primaryArticlesEn: PrimaryArticle[] = [
     "group": "food-production"
   },
   {
-    "title": "A Field Guide to the World's Pepper: Black, White, Green and Red, Origins, Grades, Buying Tips and Food-Safety Alerts",
+    "title": "Black vs White Pepper, Plus Green and Red: How They Differ, Origins, Grades and Buying Tips",
     "url": "https://soweread.com/en/pepper-guide/",
     "datePublished": "2026-11-12",
     "group": "produce"
@@ -88,7 +88,7 @@ export const primaryArticlesEn: PrimaryArticle[] = [
     "group": "eating-out"
   },
   {
-    "title": "A Complete Guide to Taiwanese Native Chicken: Red-Feathered, Black-Feathered, Silkie and Broiler Compared",
+    "title": "Taiwanese Native Chicken Guide: Red vs Black-Feathered, Silkie and Broiler Compared",
     "url": "https://soweread.com/en/taiwan-native-chicken-guide/",
     "datePublished": "2026-09-11",
     "group": "produce"
@@ -154,7 +154,7 @@ export const primaryArticlesEn: PrimaryArticle[] = [
     "group": "produce"
   },
   {
-    "title": "Taiwan's Scallion Varieties Explained: Sanxing, Northern, Shallot-Type and Welsh Onions, Origins and Flavours",
+    "title": "Taiwan Scallion Varieties: Season Chart and Flavours of Sanxing, Northern, Shallot-Type and Welsh Onions",
     "url": "https://soweread.com/en/taiwan-green-onion-varieties/",
     "datePublished": "2026-07-07",
     "group": "produce"

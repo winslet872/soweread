@@ -34,7 +34,7 @@ export const primaryArticles: PrimaryArticle[] = [
     "group": "food-production"
   },
   {
-    "title": "世界胡椒全圖鑑：黑白綠紅胡椒差異、產地等級、選購指南與最新食安警訊",
+    "title": "黑胡椒、白胡椒差在哪？黑白綠紅胡椒差異、產地等級與選購指南",
     "url": "https://soweread.com/pepper-guide/",
     "datePublished": "2026-11-12",
     "group": "produce"
@@ -88,7 +88,7 @@ export const primaryArticles: PrimaryArticle[] = [
     "group": "eating-out"
   },
   {
-    "title": "紅羽、黑羽土雞差在哪？台灣土雞品種與口感挑選指南",
+    "title": "紅羽、黑羽土雞差在哪？土雞品種、口感與年菜挑選指南",
     "url": "https://soweread.com/taiwan-native-chicken-guide/",
     "datePublished": "2026-09-11",
     "group": "produce"
@@ -220,7 +220,7 @@ export const primaryArticles: PrimaryArticle[] = [
     "group": "gmo"
   },
   {
-    "title": "糧食危機的解藥還是健康殺手？從 「基改」是糧食危機的解藥還是健康殺手？從 2025 進口馬鈴薯爭議看台灣基因編輯進行曲",
+    "title": "「基改」是糧食危機的解藥還是健康殺手？從 2025 進口馬鈴薯爭議看台灣基因編輯進行曲",
     "url": "https://soweread.com/gmo-potato-gene-editing/",
     "datePublished": "2026-04-24",
     "group": "gmo"
