@@ -10,6 +10,12 @@ import type { PrimaryArticle } from "@/lib/growth/primary-articles";
  */
 export const primaryArticlesEn: PrimaryArticle[] = [
   {
+    "title": "Can Pigs Have Panic Attacks? The Stress Gene, Flying Pigs, Animal Welfare and the Case for Taiwan Pork",
+    "url": "https://soweread.com/en/pig-stress-gene/",
+    "datePublished": "2026-12-17",
+    "group": "food-production"
+  },
+  {
     "title": "Choosing Chicken for Lunar New Year: White-Cut Chicken, Soup or Capon",
     "url": "https://soweread.com/en/lunar-new-year-chicken-guide/",
     "datePublished": "2026-12-14",
