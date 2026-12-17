@@ -10,6 +10,12 @@ import type { PrimaryArticle } from "@/lib/growth/primary-articles";
  */
 export const primaryArticles: PrimaryArticle[] = [
   {
+    "title": "豬也會得恐慌症？揭開豬隻「緊迫基因」的秘密：從天外飛豬、動物福利看懂台灣豬肉優勢",
+    "url": "https://soweread.com/pig-stress-gene/",
+    "datePublished": "2026-12-17",
+    "group": "food-production"
+  },
+  {
     "title": "年菜怎麼挑雞：白斬雞、雞湯、閹雞各選哪一種",
     "url": "https://soweread.com/lunar-new-year-chicken-guide/",
     "datePublished": "2026-12-14",
