@@ -25,6 +25,11 @@ export const readerGuideSourcesEn: Record<string, EnglishGuideSource> = {
     publisher: "Ministry of Agriculture Regulations System",
     version: "Amended 2022-05-23",
   },
+  "egg-code-rule": {
+    title: "Rule Designating Washed Fresh Eggs as Agricultural Products Requiring Traceability Registration, and the Items and Labelling to Be Registered: Point 3, Item (2)",
+    publisher: "Ministry of Agriculture",
+    version: "Amended 2026-06-30, in force from 2026-07-01",
+  },
   "pesticide-mrl-std": {
     title: "Standards for Pesticide Residue Limits in Foods (Laws & Regulations Database)",
     publisher: "Ministry of Justice",
@@ -548,6 +553,70 @@ export const entityReaderGuidesEn: Record<string, EnglishReaderGuide> = {
       { href: "/en/topics/food-labeling", label: "Back to Food Labelling & Consumer Choice" },
     ],
     zhDigest: "1fd8b606",
+  },
+  "enriched-cage": {
+    slug: "enriched-cage",
+    typeLabel: "Husbandry system",
+    title: "What is an enriched cage, and how does it differ from battery cages, barn and free-range?",
+    introduction:
+      "In short: an enriched cage is still a cage, but there is a minimum amount of space for each hen, and the cage must have nest boxes, perches, claw-shortening material and facilities for scratching and foraging. It is the only cage system among the three welfare-friendly systems in the guidelines; the hens stay in the cage throughout the laying period and do not go onto the floor or outdoors.",
+    sections: [
+      {
+        id: "compare-systems",
+        title: "Four housing systems in one table",
+        paragraphs: [
+          "The table below is based on points 2–4 of the Definitions and Guidelines for Friendly Egg Production Systems and on the eggshell printing rule. Conventional battery cages are not one of the guidelines’ three categories, and the guidelines set no space or facility standards for them, so the table says “not specified”.",
+        ],
+        table: {
+          caption: "So We Read reading comparison: the main figures in the guidelines, not a full facility checklist",
+          columns: ["System", "Where the hens live", "Usable space per hen (excluding nest boxes)", "Required facilities", "Eggshell code"],
+          rows: [
+            ["Conventional cage (battery cage)", "In cages", "Not specified by the guidelines", "Not specified by the guidelines", "C"],
+            ["Enriched cage", "In cages; each cage at least 2,000 cm² in total and at least 45 cm high", "At least 600 cm² (at least 750 cm² of space inside the cage)", "Nest boxes, at least 15 cm of perch per hen, claw-shortening facilities, facilities that encourage scratching and foraging", "E"],
+            ["Barn", "On the henhouse floor; no outdoor area required", "At least 1,000 cm² inside the henhouse", "Nest boxes, perches, a litter area (at least one third of the usable space)", "B"],
+            ["Free-range", "On the henhouse floor plus an outdoor area", "At least 1,000 cm² inside the henhouse; no more than 6 hens per m² outdoors", "Nest boxes, perches, a litter area, outdoor shelter", "F"],
+          ],
+        },
+        sourceIds: ["egg-systems", "egg-code-rule"],
+      },
+      {
+        id: "read-the-shell",
+        title: "How to tell when buying eggs: check the last character of the second line on the shell",
+        paragraphs: [
+          "Washed eggs have two lines of code printed on the shell. The second line has 7 characters, and the last one is the production-method code: E is enriched cage, C is conventional cage, B is barn, F is free-range and O is organic. Under the current rule, in force from 2026-07-01, washed fresh eggs supplied by egg washing plants must all be printed, except those for uses approved by the Ministry of Agriculture, such as processing ingredients.",
+          "The code only tells you the housing system; it is not a freshness or quality grade. If the pack just says “friendly” and the shell says E, the eggs come from an enriched-cage system and the hens still live in cages.",
+        ],
+        sourceIds: ["egg-code-rule"],
+      },
+    ],
+    questions: [
+      {
+        question: "What is an enriched cage?",
+        answer:
+          "An enriched cage is one of the three welfare-friendly production systems listed in the Ministry of Agriculture’s Definitions and Guidelines for Friendly Egg Production Systems. The hens still live in cages, but each hen must have at least 600 cm² of usable space (excluding nest boxes), each cage must be at least 2,000 cm² in total, and the cage must contain nest boxes, perches, claw-shortening facilities and facilities that encourage scratching and foraging.",
+      },
+      {
+        question: "How does an enriched cage differ from a conventional battery cage?",
+        answer:
+          "Battery cages (conventional cages) are not one of the welfare-friendly systems in the guidelines and have no space or facility standards. Enriched cages have a minimum space, a minimum height of 45 cm, and requirements for nest boxes, perches and claw-shortening facilities. Both are cage systems; their eggshell codes are C and E respectively.",
+      },
+      {
+        question: "What does an E printed on the eggshell mean?",
+        answer:
+          "Character 7 of the second line on a washed egg is the production-method code, and E means enriched-cage production. The other codes are O organic, F free-range, B barn and C conventional cage.",
+      },
+      {
+        question: "Does an enriched cage count as welfare-friendly farming?",
+        answer:
+          "Under the guidelines it is one of the three welfare-friendly egg production systems. Animal protection groups, however, argue that enriched cages should be phased out too, while egg producers hold that they differ from conventional battery cages. This site presents both positions and does not judge which is right.",
+      },
+    ],
+    links: [
+      { href: "/en/entities/egg-friendly-production-system", label: "Compare: barn, free-range and enriched cages" },
+      { href: "/en/entities/egg-shell-code-label", label: "Related: what the two lines of code on the eggshell mean" },
+      { href: "/en/topics/food-production", label: "Back to Food Production & Animal Husbandry" },
+    ],
+    zhDigest: "98c2b065",
   },
   "tap-traceability": {
     slug: "tap-traceability",
