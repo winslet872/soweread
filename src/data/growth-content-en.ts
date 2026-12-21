@@ -305,6 +305,35 @@ export const growthContentEn: GrowthContentEn = {
         "The 5 indicators of metabolic syndrome (waist, blood pressure, fasting glucose, triglycerides, HDL), the HPA’s cut-offs and the 3-of-5 rule.",
       zhDigest: "5c680348",
     },
+    "food-additive": {
+      name: "Food Additive",
+      aliases: ["Additive"],
+      description:
+        "Under Article 3, Subparagraph 3 of the Act Governing Food Safety and Sanitation, a food additive is a single or compound substance added to or in contact with food for colouring, flavouring, preservation, bleaching, emulsifying, adding aroma, stabilising quality, promoting fermentation, thickening, fortifying nutrition, preventing oxidation or other necessary purposes. The main difference from a processing aid is that a food additive still has a function in the final product, while a processing aid is only used during processing and should be removed from the food before the finished product is packed.\n\n" +
+        "Which substances may be used, in which foods and in what amounts is set by the central competent authority under Article 18 of the same Act, in the Standards for Specification, Scope, Application and Limitation of Food Additives (last amended on 2025-05-07); limits are capped at the smallest amount that achieves the intended effect. The Standards are a positive list: an additive may not be used in any food not listed for it. Annex 1 groups additives by function, including preservatives, bactericides, antioxidants, bleaching agents, colour fixatives, leavening agents, quality improvers and agents for brewing and food manufacturing, nutritional additives, colourings, flavourings, seasonings, sweeteners, thickeners, binders, food-industry chemicals, carriers, emulsifiers and others, 18 categories counted by category number. Under Article 21 of the Act and a 2014 notice by the Taiwan Food and Drug Administration (TFDA), single-substance food additives listed in the Standards (except flavourings) must be inspected and registered.\n\n" +
+        "The legal definition of a processing aid is in subparagraph 12 of the same article: a substance used during the manufacture or processing of food or food ingredients to achieve a specific processing purpose, and not used as a food ingredient or as a food container or utensil. It has no function in the final product and should be removed before packing, though unintended and unavoidable residues may remain. Processing aids are regulated separately under Article 18-1 and the Sanitation Standards for Processing Aids (last amended on 2020-08-11): the amount used should be the smallest needed for the purpose, and residues in the final product should be kept as low as possible. The Q&A published by the TFDA with the Standards in 2016 said that, at that time, the only processing aids covered were solvents.\n\n" +
+        "Under Article 22 of the Act, packaged food must list the names of its food additives. Neither the Act nor its Enforcement Rules expressly exempt processing aids from labelling; the TFDA’s Food Labelling Q&A Handbook (December 2025) explains that because processing aids have no function in the final product they may be left off the label, but the business bears the burden of proof. Separately, under Article 9 of the Enforcement Rules, a food additive carried into a food through a lawful ingredient, at a level clearly below the amount needed if added directly and with no function in the final product, may also be left off the label; the Q&A’s example is sorbic acid carried into a product by soy sauce.\n\n" +
+        "The idea that natural foods contain no food additives does not fully hold. The definition in Article 3 turns on the purpose for which a substance is added, not on whether it is natural or synthetic; at the same time, some substances listed as food additives occur naturally in food. Citing a World Health Organization report, the same Q&A says that benzoic acid occurs naturally in plants, at up to 14 mg per kg in ordinary fruit and about 300 to 1,300 mg per kg in berries; benzoic acid in dried cranberries that genuinely comes from the fruit rather than being added does not breach the Act, although the business should keep supporting records, and naturally occurring amounts need not be labelled. As for “natural” claims on packaging, the Q&A’s principle is that the term applies to food containing no extra ingredients or food additives and not processed in a way that significantly changes its nature or removes part of its components.",
+      seoTitle: "What Is a Food Additive? Processing Aids and “Natural” Foods in Taiwan",
+      seoDescription:
+        "Under Taiwan’s food safety law a food additive is added for colour, preservation, flavour and similar purposes and still works in the finished food; a processing aid is used only during processing and removed before packing. The 18 categories, labelling rules, and additives that occur naturally in food.",
+      zhDigest: "3c82ec00",
+    },
+    "nitrite": {
+      name: "Nitrite",
+      aliases: ["Sodium nitrite", "Potassium nitrite", "Nitrite", "Sodium Nitrite"],
+      description:
+        "Nitrite is a food additive permitted in Taiwan. It belongs to category 5, colour fixatives, of the Standards for Specification, Scope, Application and Limitation of Food Additives; the permitted forms are potassium nitrite and sodium nitrite (the same category also includes potassium nitrate and sodium nitrate). It is used in meat products such as sausages, ham and bacon to keep the meat red and to inhibit Clostridium botulinum. The Taiwan Food and Drug Administration (TFDA) considers that, used within the limits, it does not harm consumers’ health.\n\n" +
+        "Under Annex 1 of the Standards, these four colour fixatives may be used in meat products and fish meat products at up to 0.07 g per kg, measured as residual NO2, and in salmon roe and cod roe products at up to 0.0050 g per kg, measured as residual NO2. They may not be used in fresh meat, fresh fish or fresh roe. The Standards are a positive list, so they may not be used in any food that is not listed.\n\n" +
+        "The TFDA explains that adding nitrate or nitrite to processed meat products inhibits the growth of Clostridium botulinum and the germination of its spores, lowering the risk of food poisoning. In meat processing, colour fixatives mainly keep the meat its original bright red and add a cured flavour.\n\n" +
+        "The concern is that nitrite can form N-nitroso compounds, including nitrosamines. In its 2006 evaluation (Monograph Volume 94, published in 2010), the International Agency for Research on Cancer (IARC) classified “ingested nitrate or nitrite under conditions that result in endogenous nitrosation” as Group 2A (probably carcinogenic to humans), noting that nitrite in food is associated with a higher incidence of stomach cancer but that the evidence in humans is limited. In 2015 IARC classified processed meat as Group 1 (carcinogenic to humans), based on sufficient evidence that eating processed meat causes colorectal cancer; each 50 g of processed meat eaten daily raises the risk by 18%. IARC also says it is unknown how much the N-nitroso compounds formed during processing contribute to that risk. IARC’s classifications answer whether something can cause cancer, not how large the risk is at ordinary levels of intake.\n\n" +
+        "International assessment bodies have set an acceptable daily intake (ADI). The Joint FAO/WHO Expert Committee on Food Additives (JECFA) set it in 2002 at 0 to 0.07 mg per kg of body weight (expressed as nitrite ion; it applies to all sources but not to infants under 3 months). The European Food Safety Authority (EFSA) re-evaluated it in 2017 and also set it at 0.07 mg per kg of body weight, about 4.2 mg a day for a 60 kg adult. EFSA found that, counting additive sources only, the general population stays within the ADI, with only children at the highest intakes slightly exceeding it; counting all dietary sources, infants, toddlers and children with medium exposure may exceed it. EFSA also judged the contribution of nitrite added to food to nitrosamine exposure to be of low concern for health.\n\n" +
+        "Responding to the claim that eating sausages with a fermented milk drink such as Yakult causes cancer, the TFDA said there is no consensus on whether amines in fermented milk react with nitrite to form nitrosamines, and recommended eating smoked or salt-cured fish and meat less often. Nitrate also occurs naturally in vegetables and fruit; citing EFSA, the Ministry of Health and Welfare says the benefits of eating vegetables and fruit should outweigh the risk from the nitrate they contain, and the IARC monograph notes that the vitamin C and polyphenols in vegetables inhibit nitrosation in the body.",
+      seoTitle: "Is Nitrite Safe? Limits for Cured Meat, Cancer Classifications and Daily Intake",
+      seoDescription:
+        "Nitrite is a permitted colour fixative in Taiwan, limited to 0.07 g per kg (as NO2) in meat products, and it inhibits botulism. IARC’s classifications of processed meat and nitrite, the JECFA and EFSA acceptable daily intakes, and how Taiwan’s FDA answers common claims.",
+      zhDigest: "68ddd023",
+    },
   },
 
   relations: {
@@ -358,6 +387,11 @@ export const growthContentEn: GrowthContentEn = {
       note: "Under Point 3, Item (2) of the text as amended on 2026-06-30, character 7 of the second line is “E: enriched-cage production”.",
       zhDigest: "7e3cf235",
     },
+    "rel-nitrite-food-additive": {
+      predicate: "is a permitted food additive (category 5, colour fixatives)",
+      note: "Under Annex 1, category 5 of the Standards for Specification, Scope, Application and Limitation of Food Additives, potassium nitrite and sodium nitrite may be used in meat products and fish meat products at up to 0.07 g/kg measured as residual NO2.",
+      zhDigest: "ca9877a7",
+    },
   },
 
   sources: {
@@ -376,8 +410,8 @@ export const growthContentEn: GrowthContentEn = {
     "src-food-act-3": {
       title: "Act Governing Food Safety and Sanitation, Article 3",
       publisher: LAWS_DB,
-      note: "Subparagraph 11 is the legal definition of “genetic modification”. The article page does not state when this article was last amended.",
-      zhDigest: "720eaa5b",
+      note: "Subparagraph 3 is the legal definition of “food additive”, subparagraph 11 of “genetic modification” and subparagraph 12 of “processing aid”. The article page does not state when this article was last amended; the Act as a whole was last amended on 2019-06-12.",
+      zhDigest: "eee78b0f",
     },
     "src-vet-drug-act": {
       title: "Veterinary Drugs Control Act",
@@ -708,6 +742,108 @@ export const growthContentEn: GrowthContentEn = {
       publisher: "Hualien District Agricultural Research and Extension Station, Ministry of Agriculture",
       note: "August 2017 (the page gives only the year and month, so the 1st of the month is used as the day). States that green onions prefer cool weather, that natural disasters from July to October often disrupt supply and cause price swings, and that it takes about 3 months from transplanting to harvest.",
       zhDigest: "42c0b401",
+    },
+    "src-tfda-label-qa-handbook": {
+      title: "Food Labelling Q&A Handbook",
+      publisher: "Taiwan Food and Drug Administration, Ministry of Health and Welfare",
+      note: "The cover states “December 2025” (year and month only; the day is taken as the 1st). The handbook says that later changes in regulations or interpretations take precedence. Cited: Q13 (no chemical seasonings added), Q14 (no added sucrose, judged on overall presentation), Q26 (no added sugar), Q27 (pure, 100%), Q28 (natural), Q37 (food additives: none) and Q38 (no added synthetic flavourings). From the chapter on food additive names: Q27 and Q36 (processing aids may be left off the label, with the business bearing the burden of proof), Q35 (carry-over principle) and Q38 (benzoic acid occurs naturally in plants).",
+      zhDigest: "a89046b3",
+    },
+    "src-food-act-18": {
+      title: "Act Governing Food Safety and Sanitation, Article 18",
+      publisher: LAWS_DB,
+      note: "The Act was last amended on 2019-06-12. Paragraph 1: the names, specifications, scope of use and limits of food additives are set by the central competent authority. Paragraph 2: limits are capped at the smallest amount that achieves the intended effect.",
+      zhDigest: "428ee469",
+    },
+    "src-food-act-18-1": {
+      title: "Act Governing Food Safety and Sanitation, Article 18-1",
+      publisher: LAWS_DB,
+      note: "The Act was last amended on 2019-06-12. Paragraph 1: processing aids must meet the safety, sanitation and quality standards set by the central competent authority. Paragraph 2: processing aids must not be used in a way that may endanger human health.",
+      zhDigest: "2430a22d",
+    },
+    "src-food-act-rules-9": {
+      title: "Enforcement Rules of the Act Governing Food Safety and Sanitation, Article 9",
+      publisher: LAWS_DB,
+      note: "The Enforcement Rules were last amended on 2017-07-13. The final part of this article: a food additive carried into a food through a lawful ingredient, at a level clearly below the amount needed if added directly and with no function in the final product, may be left off the label (the carry-over principle).",
+      zhDigest: "fb4a8637",
+    },
+    "src-additive-standard": {
+      title: "Standards for Specification, Scope, Application and Limitation of Food Additives",
+      publisher: LAWS_DB,
+      note: "Last amended on 2025-05-07 (some provisions take effect on 2027-07-01). Article 2: names, scope of use and limits must follow Annex 1, and an additive may not be used in any food not listed for it. Annex 1 groups additives into categories 1 to 17 plus category 11-1, sweeteners; the Standards do not state a total, and this site counts 18 categories by number. Annex 1 has no category named “processing aids”.",
+      zhDigest: "b85c121c",
+    },
+    "src-additive-colour-fixatives": {
+      title: "Standards for Specification, Scope, Application and Limitation of Food Additives, Annex 1, Category 5: Colour Fixatives",
+      publisher: LAWS_DB,
+      note: "Four colour fixatives, all with the same rules: potassium nitrite, sodium nitrite, potassium nitrate and sodium nitrate. They may be used in meat products and fish meat products at up to 0.07 g/kg measured as residual NO2, and in salmon roe and cod roe products at up to 0.0050 g/kg measured as residual NO2; they may not be used in fresh meat, fresh fish or fresh roe. The table is a positive list.",
+      zhDigest: "60cebe2e",
+    },
+    "src-additive-registration-2014": {
+      title: "Food Additives Requiring Inspection and Registration (Notice No. 1031300796)",
+      publisher: "Taiwan Food and Drug Administration, Ministry of Health and Welfare",
+      note: "Issued under Article 21 of the Act Governing Food Safety and Sanitation: single-substance food additives listed in the Standards for Specification, Scope, Application and Limitation of Food Additives (except flavourings) must be inspected and registered; compound food additives made only of permitted additives are exempt. When retrieved, the page did not say the notice had been amended or repealed.",
+      zhDigest: "2f002f2e",
+    },
+    "src-processing-aid-standard": {
+      title: "Sanitation Standards for Processing Aids",
+      publisher: LAWS_DB,
+      note: "Last amended on 2020-08-11. Article 3: the amount of a processing aid used should be the smallest needed for the purpose, and residues in the final product should be kept as low as possible. Annex 1 sets the rules of use and Annex 2 the specifications.",
+      zhDigest: "b6773e13",
+    },
+    "src-processing-aid-qa-2016": {
+      title: "Q&A on the Sanitation Standards for Processing Aids",
+      publisher: "Taiwan Food and Drug Administration, Ministry of Health and Welfare",
+      note: "Published with the Standards (Notice No. 1051300445); an older document. Q1: the main difference is that a processing aid is used during processing and has no function in the final product, while a food additive has a specific function in the final product. Q2: at that time, the only processing aids covered were solvents.",
+      zhDigest: "59c057f5",
+    },
+    "src-tfda-weekly-nitrate-2025": {
+      title: "Food Additives You Should Know: Nitrate and Nitrite (Drug and Food Safety Weekly, No. 1022)",
+      publisher: "Taiwan Food and Drug Administration, Ministry of Health and Welfare",
+      note: "Adding nitrate or nitrite to processed meat products inhibits the growth of Clostridium botulinum and the germination of its spores, lowering the risk of food poisoning; in meat processing, colour fixatives mainly keep meat bright red and add a cured flavour. The content is shared by an invited academic.",
+      zhDigest: "fb43c2d4",
+    },
+    "src-tfda-myth-cured-meat-nitrite": {
+      title: "Is It True That Nitrate and Nitrite Added to Processed Meat Harm Health? (Food and Drug Myth-Busting)",
+      publisher: "Taiwan Food and Drug Administration, Ministry of Health and Welfare",
+      note: "Last maintained on 2022-11-29. Explains that nitrate and nitrite are food additives that may lawfully be used, and that they inhibit the growth of Clostridium botulinum and prevent food poisoning.",
+      zhDigest: "5219cc15",
+    },
+    "src-tfda-myth-sausage-yakult": {
+      title: "Is It True That Eating Sausages with Yakult Causes Cancer? (Food and Drug Myth-Busting)",
+      publisher: "Taiwan Food and Drug Administration, Ministry of Health and Welfare",
+      note: "Last maintained on 2022-11-24. Nitrite used by businesses within the rules should not harm consumers’ health; there is no consensus on whether amines in fermented milk react with nitrite to form nitrosamines; recommends eating smoked or salt-cured fish and meat less often.",
+      zhDigest: "a5bac4ef",
+    },
+    "src-iarc-processed-meat-2015": {
+      title: "IARC Monographs evaluate consumption of red meat and processed meat (Press Release No. 240)",
+      publisher: "International Agency for Research on Cancer (IARC), WHO",
+      note: "Processed meat is classified as Group 1 (carcinogenic to humans), based on sufficient evidence in humans that eating processed meat causes colorectal cancer; each 50 g portion of processed meat eaten daily increases the risk of colorectal cancer by 18%. Red meat is classified as Group 2A. The full monograph is Volume 114 (published in 2018); its Q&A notes that processing forms substances such as N-nitroso compounds, but how much they contribute to the cancer risk is unknown.",
+      zhDigest: "093a820e",
+    },
+    "src-iarc-mono-94": {
+      title: null,
+      publisher: "International Agency for Research on Cancer (IARC), WHO",
+      note: "Working group met in June 2006; published in 2010 (year only; the date is taken as 1 January). Overall evaluation: ingested nitrate or nitrite under conditions that result in endogenous nitrosation is probably carcinogenic to humans (Group 2A); there is limited evidence in humans for the carcinogenicity of nitrite in food, which is associated with an increased incidence of stomach cancer. The monograph also notes that vitamin C and polyphenols in vegetables inhibit nitrosation in the body.",
+      zhDigest: "cd387785",
+    },
+    "src-jecfa-nitrite": {
+      title: "Nitrite (JECFA evaluation database entry)",
+      publisher: "Joint FAO/WHO Expert Committee on Food Additives (JECFA)",
+      note: "59th meeting (2002, TRS 913; year only, the date is taken as 1 January): ADI of 0 to 0.07 mg per kg body weight, expressed as nitrite ion; applies to all sources of intake but not to infants under 3 months.",
+      zhDigest: "ad0c9222",
+    },
+    "src-efsa-nitrite-2017": {
+      title: null,
+      publisher: "EFSA Journal (European Food Safety Authority)",
+      note: "EFSA Journal 2017;15(6):4786, doi:10.2903/j.efsa.2017.4786 (this site read the full text on PMC). Sets an ADI of 0.07 mg per kg body weight (as nitrite ion); counting additive sources only, the general population does not exceed the ADI, with a slight exceedance in children at the highest percentile. EFSA’s press release of the same day adds that, counting all dietary sources, infants, toddlers and children with medium exposure may exceed the ADI, and that the contribution of nitrite added to food to nitrosamine exposure is of low concern for health.",
+      zhDigest: "10929da3",
+    },
+    "src-mohw-vegetable-nitrate": {
+      title: "How to Reduce Nitrate in Vegetables and Fruit",
+      publisher: "Ministry of Health and Welfare",
+      note: "Published in 2010; an older document. Nitrate occurs naturally in vegetables and fruit; citing EFSA, the benefits of eating vegetables and fruit should outweigh the risk from nitrate; washing, peeling and cooking remove most nitrate.",
+      zhDigest: "f8174bf7",
     },
   },
 };
