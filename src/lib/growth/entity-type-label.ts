@@ -12,6 +12,7 @@ const ENTITY_TYPE_LABELS: Record<string, { zh: string; en: string }> = {
   certification: { zh: "驗證標章", en: "Certification" },
   concept: { zh: "概念", en: "Concept" },
   crop: { zh: "作物", en: "Crop" },
+  "food-additive": { zh: "食品添加物", en: "Food Additive" },
   institution: { zh: "機關組織", en: "Institution" },
   "labeling-requirement": { zh: "標示規定", en: "Labelling Rule" },
   "livestock-breed": { zh: "畜禽品種", en: "Breed" },

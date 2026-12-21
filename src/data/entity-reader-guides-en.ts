@@ -25,6 +25,36 @@ export const readerGuideSourcesEn: Record<string, EnglishGuideSource> = {
     publisher: "Ministry of Agriculture Regulations System",
     version: "Amended 2022-05-23",
   },
+  "food-act-definitions": {
+    title: "Act Governing Food Safety and Sanitation: Article 3, Subparagraphs 3 and 12",
+    publisher: "Laws & Regulations Database (Ministry of Justice)",
+    version: "Amended 2019-06-12",
+  },
+  "label-qa-additives": {
+    title: "Food Labelling Q&A Handbook: food additive names Q27, Q35, Q36 and Q38; Article 28 Q28",
+    publisher: "Taiwan Food and Drug Administration",
+    version: "December 2025",
+  },
+  "colour-fixatives": {
+    title: "Standards for Specification, Scope, Application and Limitation of Food Additives: Annex 1, Category 5, Colour Fixatives",
+    publisher: "Laws & Regulations Database (Ministry of Justice)",
+    version: "Amended 2025-05-07",
+  },
+  "iarc-processed-meat": {
+    title: "IARC Press Release No. 240: evaluation of red meat and processed meat",
+    publisher: "International Agency for Research on Cancer (IARC), WHO",
+    version: "2015-10-26",
+  },
+  "efsa-nitrite": {
+    title: "Re-evaluation of potassium nitrite (E 249) and sodium nitrite (E 250) as food additives",
+    publisher: "EFSA Journal (European Food Safety Authority)",
+    version: "2017-06-15",
+  },
+  "tfda-sausage-yakult": {
+    title: "Is it true that eating sausages with Yakult causes cancer? (Food and Drug Myth-Busting)",
+    publisher: "Taiwan Food and Drug Administration",
+    version: "Published 2015-11-30, maintained 2022-11-24",
+  },
   "egg-code-rule": {
     title: "Rule Designating Washed Fresh Eggs as Agricultural Products Requiring Traceability Registration, and the Items and Labelling to Be Registered: Point 3, Item (2)",
     publisher: "Ministry of Agriculture",
@@ -617,6 +647,138 @@ export const entityReaderGuidesEn: Record<string, EnglishReaderGuide> = {
       { href: "/en/topics/food-production", label: "Back to Food Production & Animal Husbandry" },
     ],
     zhDigest: "98c2b065",
+  },
+  "food-additive": {
+    slug: "food-additive",
+    typeLabel: "Regulatory concept",
+    title: "Food additive or processing aid? And why tests can find “additives” in natural foods",
+    introduction:
+      "Start with the finished product: a substance that still has a function in the final product is a food additive and must be on the label; one used only during processing and removed before packing is a processing aid. The idea that natural foods have no additives does not fully hold either: some substances listed as additives occur naturally in food.",
+    sections: [
+      {
+        id: "additive-vs-aid",
+        title: "Food additives and processing aids compared",
+        paragraphs: [
+          "Both are defined in Article 3 of the Act Governing Food Safety and Sanitation; the difference is whether the substance still has a function in the final product.",
+        ],
+        table: {
+          caption: "So We Read reading comparison: based on the Act and the TFDA’s Q&A, not the full legal text",
+          columns: ["Point of comparison", "Food additive", "Processing aid"],
+          rows: [
+            ["Legal definition", "Article 3, Subparagraph 3", "Article 3, Subparagraph 12"],
+            ["Function in the finished product", "Yes, such as colouring, flavouring, preservation or emulsifying", "None; it should be removed before packing, though unavoidable residues may remain"],
+            ["Rules", "Standards for Specification, Scope, Application and Limitation of Food Additives (a positive list)", "Sanitation Standards for Processing Aids"],
+            ["Labelling on packaging", "The additive’s name must be listed", "The TFDA says it may be left off, with the business bearing the burden of proof"],
+            ["Examples", "Sodium nitrite (colour fixative), sorbic acid (preservative)", "Solvents used during processing"],
+          ],
+        },
+        sourceIds: ["food-act-definitions", "label-qa-additives"],
+      },
+      {
+        id: "natural-foods",
+        title: "If an “additive” is found in a natural food, was it necessarily added?",
+        paragraphs: [
+          "Not necessarily. Citing a World Health Organization report, the TFDA’s Q&A says benzoic acid occurs naturally in plants, at up to 14 mg per kg in ordinary fruit and about 300 to 1,300 mg per kg in berries. Benzoic acid in dried cranberries that genuinely comes from the fruit rather than being added does not breach the Act, although the business should keep supporting records; naturally occurring amounts also need not be labelled.",
+          "Conversely, a natural origin does not stop something from being an additive: the legal definition turns on why a substance is added, so anything added for colouring, preservation or similar purposes is a food additive whether it is natural or synthetic. Under the Q&A, a “natural” claim on packaging applies to food with no extra ingredients or food additives, not processed in a way that significantly changes its nature or removes part of its components.",
+        ],
+        sourceIds: ["label-qa-additives", "food-act-definitions"],
+      },
+    ],
+    questions: [
+      {
+        question: "What is the difference between a food additive and a processing aid?",
+        answer:
+          "Under Article 3 of the Act Governing Food Safety and Sanitation, a food additive is added to food for colouring, flavouring, preservation and similar purposes and still has a function in the final product. A processing aid is only used during manufacture or processing, has no function in the final product and should be removed before packing, though unintended and unavoidable residues may remain. Food additives are governed by a positive list of permitted uses and limits and must be labelled; processing aids are governed separately by the Sanitation Standards for Processing Aids.",
+      },
+      {
+        question: "Do natural foods contain no food additives?",
+        answer:
+          "Not entirely. Some substances listed as food additives occur naturally in food; citing a World Health Organization report, the TFDA’s Q&A says berries naturally contain about 300 to 1,300 mg of benzoic acid per kg, and amounts that genuinely come from the food itself do not breach the Act. On the other hand, a substance from a natural source is still a food additive if it is added to food for colouring, preservation or similar purposes.",
+      },
+      {
+        question: "Do processing aids have to be listed on the ingredients label?",
+        answer:
+          "Neither the Act nor its Enforcement Rules expressly exempt them. The TFDA’s Food Labelling Q&A Handbook explains that because processing aids have no function in the final product they may be left off the label, but the business bears the burden of proof.",
+      },
+      {
+        question: "Can food additives be used freely?",
+        answer:
+          "No. The Standards for Specification, Scope, Application and Limitation of Food Additives are a positive list: each additive may only be used in the foods listed for it, up to a set limit, and may not be used in any food that is not listed.",
+      },
+    ],
+    links: [
+      { href: "/en/entities/nitrite", label: "Example: limits and safety concerns for nitrite, a colour fixative" },
+      { href: "/en/topics/pesticides-and-veterinary-drugs", label: "Back to Pesticides, Veterinary Drugs & Additives" },
+    ],
+    zhDigest: "8087c7b8",
+  },
+  "nitrite": {
+    slug: "nitrite",
+    typeLabel: "Food additive",
+    title: "Is the nitrite added to food safe? Check the limits, then how much you eat",
+    introduction:
+      "Short answer: nitrite is a lawful colour fixative, and the TFDA considers that, used within the rules, it does not harm consumers’ health; what deserves more attention is eating a lot of processed meat, or eating it often. IARC classifies processed meat as a Group 1 carcinogen, and the risk rises with the amount eaten.",
+    sections: [
+      {
+        id: "limits",
+        title: "Which foods may contain it, and how much",
+        paragraphs: [
+          "There are four colour fixatives with the same rules: potassium nitrite, sodium nitrite, potassium nitrate and sodium nitrate. Limits are measured as residual NO2 in the finished product.",
+        ],
+        table: {
+          caption: "Based on Annex 1, category 5 (colour fixatives) of the Standards",
+          columns: ["Food", "Maximum level (measured as residual NO2)"],
+          rows: [
+            ["Meat products and fish meat products", "0.07 g per kg"],
+            ["Salmon roe and cod roe products", "0.0050 g per kg"],
+            ["Fresh meat, fresh fish and fresh roe", "Not permitted"],
+          ],
+        },
+        sourceIds: ["colour-fixatives"],
+      },
+      {
+        id: "risk-in-context",
+        title: "Putting the cancer classification and the daily intake together",
+        paragraphs: [
+          "In 2015 IARC classified processed meat as Group 1 (carcinogenic to humans), based on sufficient evidence that eating processed meat causes colorectal cancer; each 50 g eaten daily raises the risk by 18%. The classification says whether something can cause cancer; how large the risk is depends on how much you eat.",
+          "EFSA set the acceptable daily intake for nitrite in 2017 at 0.07 mg per kg of body weight (as nitrite ion), about 4.2 mg a day for a 60 kg adult. Counting additive sources only, EFSA found the general population stays within it, with only children at the highest intakes slightly exceeding it.",
+        ],
+        steps: [
+          "Check the ingredients: sodium nitrite or potassium nitrite in the food additives means nitrite has been added.",
+          "Watch portion size and frequency: the risk from processed meat rises with the amount eaten.",
+          "As the TFDA recommends, eat smoked or salt-cured fish and meat less often.",
+        ],
+        sourceIds: ["iarc-processed-meat", "efsa-nitrite", "tfda-sausage-yakult"],
+      },
+    ],
+    questions: [
+      {
+        question: "Is the nitrite added to food safe?",
+        answer:
+          "Nitrite is a permitted colour fixative in Taiwan, limited in meat products to 0.07 g per kg measured as residual NO2; the TFDA says that, used by businesses within the rules, it should not harm consumers’ health. EFSA’s 2017 assessment found that, counting additive sources only, the general population stays within the acceptable daily intake. IARC, however, classifies processed meat as a Group 1 carcinogen, with risk rising with intake, so the amount and frequency of processed meat still matter.",
+      },
+      {
+        question: "Why is nitrite added to sausages and ham?",
+        answer:
+          "According to the TFDA, nitrate and nitrite inhibit the growth of Clostridium botulinum and the germination of its spores, lowering the risk of food poisoning; they also keep meat bright red and add a cured flavour.",
+      },
+      {
+        question: "Does eating sausages with Yakult cause cancer?",
+        answer:
+          "The TFDA says there is no consensus on whether amines in fermented milk react with nitrite to form nitrosamines, and that nitrite used by businesses within the rules should not harm consumers’ health. Its advice is to eat smoked or salt-cured fish and meat less often.",
+      },
+      {
+        question: "How much nitrite a day is safe?",
+        answer:
+          "The acceptable daily intake set by both JECFA and EFSA is 0.07 mg per kg of body weight (as nitrite ion), about 4.2 mg a day for a 60 kg adult; JECFA notes that it does not apply to infants under 3 months.",
+      },
+    ],
+    links: [
+      { href: "/en/entities/food-additive", label: "Compare: food additives and processing aids" },
+      { href: "/en/entities/iarc", label: "Related: IARC classifications describe hazard, not risk" },
+      { href: "/en/topics/pesticides-and-veterinary-drugs", label: "Back to Pesticides, Veterinary Drugs & Additives" },
+    ],
+    zhDigest: "1ebc3a15",
   },
   "tap-traceability": {
     slug: "tap-traceability",

@@ -108,7 +108,7 @@ test('renderReport：決策摘要排在各站章節之前，並吃到 GEO 的原
     completedAt: new Date('2026-12-07T03:00:00Z'),
     resultsJson: {
       method: 'grounded', model: 'm', totalQueries: 1, answeredCount: 1, citedCount: 0, mentionedCount: 0, byCluster: {}, errors: [],
-      perQuery: [{ id: 'cite-b1', cluster: '食品添加物', query: '食品添加物與加工助劑差在哪裡？', answered: true, cited: false, sourceDomains: ['heho.com.tw'] }],
+      perQuery: [{ id: 'cite-f3', cluster: '高爭議物質', query: '為什麼食品容器要限制 BPA 的使用？', answered: true, cited: false, sourceDomains: ['heho.com.tw'] }],
     },
   };
   const report = renderReport(
@@ -121,7 +121,7 @@ test('renderReport：決策摘要排在各站章節之前，並吃到 GEO 的原
   const summaryAt = report.indexOf('## 📌 本週決策摘要');
   assert.ok(summaryAt > 0 && summaryAt < report.indexOf('## 成長站'));
   assert.match(report, /評估為 1 個 GEO 題目補頁面/);
-  assert.match(report, /\| 食品添加物與加工助劑差在哪裡？ \| 沒有對應頁 \| — \|/);
+  assert.match(report, /\| 為什麼食品容器要限制 BPA 的使用？ \| 沒有對應頁 \| — \|/);
 });
 
 test('buildDecisions：點擊落差已列的搜尋詞，不再出現在既有頁面改善候選', () => {
