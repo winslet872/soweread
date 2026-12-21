@@ -5,6 +5,7 @@ import { GrowthArticleJsonLd } from "@/components/growth-json-ld";
 import { GrowthShell, PrimaryCta, SourceList } from "@/components/growth-shell";
 import { FaqPageJsonLd } from "@/components/json-ld";
 import { getGrowthKnowledge } from "@/lib/growth/knowledge";
+import { growthOpenGraph } from "@/lib/growth/locale";
 import {
   findPublicArticle,
   findPublicEntity,
@@ -42,12 +43,14 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     description: article.seoDescription || article.summary,
     alternates: { canonical: url },
     robots: config.metaRobots,
+    // 經過 growthOpenGraph 才會帶 og:image 與 og:site_name（自己寫的整包會漏掉）。
     openGraph: {
-      type: "article",
-      locale: "zh_TW",
-      url,
-      title: article.seoTitle || article.title,
-      description: article.seoDescription || article.summary,
+      ...growthOpenGraph("zh", {
+        type: "article",
+        url,
+        title: article.seoTitle || article.title,
+        description: article.seoDescription || article.summary,
+      }),
       ...(article.datePublished ? { publishedTime: article.datePublished } : {}),
       ...(article.dateModified ? { modifiedTime: article.dateModified } : {}),
     },

@@ -1654,7 +1654,7 @@ export const growthContent: GrowthKnowledge = {
       seoDescription:
         "殘留量是檢驗結果、容許量是法規上限、不得檢出是特定情況的規定。整理台灣農藥與動物用藥殘留管理的法源與判讀方式。",
       primaryCtaUrl:
-        "https://soweread.com/%e9%a3%9f%e5%ae%89%e9%9a%b1%e5%bd%a2%e6%ae%ba%e6%89%8b%ef%bc%81%e9%99%a4%e8%8d%89%e5%8a%91%e3%80%8c%e5%98%89%e7%a3%b7%e5%a1%9e%e3%80%8d%e5%9c%a8%e5%8f%b0%e7%81%a3%e7%9a%84%e9%80%86%e5%8b%a2%e9%ab%98/",
+        "https://soweread.com/glyphosate-in-taiwan/",
       primaryCtaLabel: "潤讀主站：除草劑「嘉磷塞」在台灣的逆勢高飛",
       datePublished: "2026-09-03",
       dateModified: "2026-11-30",
@@ -1700,7 +1700,7 @@ export const growthContent: GrowthKnowledge = {
       seoDescription:
         "依現行《雞蛋友善生產系統定義及指南》整理平飼、放牧與豐富化籠飼的面積要求與設施條件，並釐清 800 與 1,000 平方公分的差別。",
       primaryCtaUrl:
-        "https://soweread.com/%e4%bd%8f%e6%a0%bc%e5%ad%90%e7%b1%a0%e9%82%84%e6%98%af%e5%b9%b3%e6%88%bf%e5%a5%bd%ef%bc%9f%e8%a7%a3%e6%9e%90%e8%9b%8b%e9%9b%9e%e9%a3%bc%e9%a4%8a%e7%92%b0%e5%a2%83%e5%b0%8d%e7%94%a2%e8%9b%8b%e7%8e%87/",
+        "https://soweread.com/cage-vs-floor-laying-hens/",
       primaryCtaLabel: "潤讀主站：住格子籠還是平房好？蛋雞飼養環境的影響",
       datePublished: "2026-09-03",
       dateModified: "2026-09-08",
@@ -1735,7 +1735,7 @@ export const growthContent: GrowthKnowledge = {
       seoTitle: "食安法第22條是什麼？包裝食品必須標示的十款事項",
       seoDescription:
         "食安法第 22 條（食品安全衛生管理法）規定包裝食品必須標示的十款事項逐項整理，含營養標示 113 年新制、11 項過敏原，以及基因改造標示的適用範圍。",
-      primaryCtaUrl: "https://soweread.com/2513-2/",
+      primaryCtaUrl: "https://soweread.com/hidden-gmo-ingredients/",
       primaryCtaLabel: "潤讀主站：基改原物料如何滲透你的餐盤？解析全球法規",
       datePublished: "2026-09-03",
       dateModified: "2026-11-30",
@@ -1795,7 +1795,7 @@ export const growthContent: GrowthKnowledge = {
       seoDescription:
         "把「我的餐盤」六句口訣套進便當店、自助餐、麵店與超商四種外食情境，並整理鈉攝取參考值（CDRR、標示參考值、衛教建議值）的差別與用法。",
       primaryCtaUrl:
-        "https://soweread.com/%e5%a4%96%e9%a3%9f%e6%97%8f%e7%9a%84%e7%87%9f%e9%a4%8a%e9%99%b7%e9%98%b1%ef%bc%9a%e5%a6%82%e4%bd%95%e9%81%94%e6%88%90%e3%80%8c%e6%88%91%e7%9a%84%e7%87%9f%e9%a4%8a%e9%a4%90%e7%9b%a4%e3%80%8d%e7%9a%84/",
+        "https://soweread.com/my-plate-for-eating-out/",
       primaryCtaLabel: "潤讀主站：外食族的營養陷阱，如何達成「我的營養餐盤」的均衡飲食？",
       datePublished: "2026-09-28",
       dateModified: "2026-09-28",
@@ -1874,7 +1874,7 @@ export const growthContent: GrowthKnowledge = {
       seoTitle: "食品包裝標示怎麼看？逐欄看懂一份範例包裝",
       seoDescription:
         "用一份虛構但符合規定格式的包裝範例，逐欄示範品名、內容物、淨重、添加物、廠商資訊、原產地、有效日期、營養標示、過敏原與基因改造標示，消費者怎麼讀。",
-      primaryCtaUrl: "https://soweread.com/2513-2/",
+      primaryCtaUrl: "https://soweread.com/hidden-gmo-ingredients/",
       primaryCtaLabel: "潤讀主站：基改原物料如何滲透你的餐盤？解析全球法規",
       datePublished: "2026-09-28",
       dateModified: "2026-09-28",
