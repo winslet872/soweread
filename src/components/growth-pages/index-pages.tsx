@@ -11,13 +11,20 @@ import { type GrowthLocale, growthOpenGraph, languageAlternates, localePath, UI 
 const TOPICS_TEXT = {
   zh: {
     title: "知識主題",
-    description: "潤讀知識站的主題中心列表：每個主題整理定義、核心問題、相關實體與來源。",
+    // 搜尋結果與分享用的標題；頁面大標與麵包屑仍用 title。
+    seoTitle: "食品安全知識主題：農藥、標示、營養與食物生產",
+    description:
+      "潤讀知識站的四個主題：農藥、動物用藥與食品添加物，食品生產與飼養方式，食品標示與消費選擇，外食與營養攝取。每個主題整理定義、核心問題、相關名詞與來源。",
+    guide:
+      "不確定從哪裡開始，可以先看你手上的問題：想知道檢驗數字代表什麼，看農藥與動物用藥；想分辨雞蛋的飼養方式，看食品生產；買東西時看不懂包裝，看食品標示；常吃外食，看外食與營養攝取。",
     empty: "目前尚未發布任何主題。",
   },
   en: {
     title: "Topics",
+    seoTitle: "Topics",
     description:
       "Topic hubs on So We Read Knowledge: each one sets out definitions, key questions, related terms and sources on Taiwanese food safety, labelling and nutrition.",
+    guide: null,
     empty: "No topics have been published yet.",
   },
 } as const;
@@ -25,6 +32,7 @@ const TOPICS_TEXT = {
 const GLOSSARY_TEXT = {
   zh: {
     title: "知識名詞索引",
+    seoTitle: "食品安全與標示名詞索引：定義、法規與來源",
     description:
       "潤讀知識站收錄的名詞總覽：食品安全、農藥與動物用藥、標示規定、驗證標章與相關機關，依主題分組，每則都附定義與可追溯的來源。",
     empty: "目前尚未發布任何名詞。",
@@ -33,6 +41,7 @@ const GLOSSARY_TEXT = {
   },
   en: {
     title: "Glossary",
+    seoTitle: "Glossary",
     description:
       "Every term on So We Read Knowledge, from pesticides to labelling rules, certification marks and agencies, grouped by topic, with definitions and sources.",
     empty: "No terms have been published yet.",
@@ -47,13 +56,13 @@ export async function topicsIndexMetadata(locale: GrowthLocale): Promise<Metadat
   const text = TOPICS_TEXT[locale];
   const alternates = languageAlternates(config.canonicalBaseUrl, locale, "/topics");
   return {
-    title: text.title,
+    title: text.seoTitle,
     description: text.description,
     alternates,
     robots: config.metaRobots,
     openGraph: growthOpenGraph(locale, {
       url: alternates.canonical,
-      title: `${text.title}${locale === "zh" ? "｜" : " | "}${UI[locale].siteName}`,
+      title: `${text.seoTitle}${locale === "zh" ? "｜" : " | "}${UI[locale].siteName}`,
       description: text.description,
     }),
   };
@@ -81,6 +90,7 @@ export async function TopicsIndexView({ locale }: { locale: GrowthLocale }) {
       >
         <h1>{text.title}</h1>
         <p className="growth-lede">{text.description}</p>
+        {text.guide ? <p>{text.guide}</p> : null}
 
         {topics.length ? (
           <ul className="growth-topic-list">
@@ -107,13 +117,13 @@ export async function glossaryMetadata(locale: GrowthLocale): Promise<Metadata> 
   const text = GLOSSARY_TEXT[locale];
   const alternates = languageAlternates(config.canonicalBaseUrl, locale, "/entities");
   return {
-    title: text.title,
+    title: text.seoTitle,
     description: text.description,
     alternates,
     robots: config.metaRobots,
     openGraph: growthOpenGraph(locale, {
       url: alternates.canonical,
-      title: `${text.title}${locale === "zh" ? "｜" : " | "}${UI[locale].siteName}`,
+      title: `${text.seoTitle}${locale === "zh" ? "｜" : " | "}${UI[locale].siteName}`,
       description: text.description,
     }),
   };

@@ -10,6 +10,8 @@ import { publishedTopics } from "@/lib/growth/knowledge-core";
 import { groupPrimaryArticles } from "@/lib/growth/primary-articles";
 
 const TITLE = "潤讀主站文章總覽";
+// 搜尋結果與分享用的標題；頁面大標仍用 TITLE。
+const SEO_TITLE = "潤讀文章總覽：食安、農業與外食營養長文";
 const DESCRIPTION =
   "潤讀主站（soweread.com）目前公開的長文一覽，依主題分組並附發布日期。這裡只列標題與連結，內文請至主站閱讀。";
 
@@ -18,13 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!config.canServeGrowthContent) return { robots: { index: false, follow: false } };
 
   return {
-    title: TITLE,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     alternates: languageAlternates(config.canonicalBaseUrl, "zh", "/reading"),
     robots: config.metaRobots,
     openGraph: growthOpenGraph("zh", {
       url: `${config.canonicalBaseUrl}/reading`,
-      title: TITLE,
+      title: SEO_TITLE,
       description: DESCRIPTION,
     }),
   };

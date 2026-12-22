@@ -180,9 +180,9 @@ export const growthContentEn: GrowthContentEn = {
       aliases: ["TAP", "TAP certification", "TAP traceability"],
       description:
         "Traceable Agricultural Products (TAP) is Taiwan’s certification scheme for agricultural products. Operators must keep records of production stages, operation times, sources of inputs and shipments in an information management system, must comply with Taiwan Good Agricultural Practices (TGAP), and are audited on site by third-party certification bodies. Certified products may carry the TAP mark, a traceability code and the name of the certification body. Current certification requirements follow the Certification Criteria for Traceable Agricultural Products, not the old regulations repealed on 2022-07-19. To look up a product’s TAP record, consumers can go to the Traceable Agricultural Products information website (taft.moa.gov.tw) and enter the traceability code on the label, or scan the QR code on the label with a phone, to see the operator’s name, the certified item, the certification body and the validity period of the certificate for that batch. TAP and the organic label are two separate certification schemes. TAP certifies whether the production process has left traceable records and complies with TGAP; it does not require cultivation or husbandry methods to meet the organic standards defined in the Organic Agriculture Promotion Act. The organic agricultural product mark is defined in Article 3, Subparagraph 6 of that Act and, under Article 20, Paragraph 1, may only be used after passing certification. The two differ in certification criteria, legal basis and logo, and a product may hold either certification or both.",
-      seoTitle: "What Is the TAP Mark? Taiwan’s Traceability Certification and How to Check It",
+      seoTitle: "Taiwan’s TAP Mark: What It Means, How to Check It",
       seoDescription:
-        "TAP is the mark for Taiwan’s Traceable Agricultural Products: production records can be traced, the farm meets Taiwan Good Agricultural Practices (TGAP), and a third-party body audits it. Enter the code or scan the QR code to see the producer and certificate dates; it is a separate scheme from the organic label.",
+        "Taiwan’s TAP mark shows that a farm product’s records can be traced and a third party audited the farm. Scan the QR code to check it. TAP is not organic.",
       zhDigest: "98a8a806",
     },
     "egg-shell-code-label": {
@@ -242,7 +242,7 @@ export const growthContentEn: GrowthContentEn = {
         "Taiwan’s food allergen labelling rules were announced under Article 22, Paragraph 1, Subparagraph 10 of the Act Governing Food Safety and Sanitation and took effect on 2020-07-01, increasing the number of allergens that must be labelled from 6 to 11: crustaceans, mango, peanuts, cow’s and goat’s milk, eggs, tree nuts, sesame, cereals containing gluten, soybeans, fish, and sulphites with a sulphur dioxide residue of 10 mg/kg or more, and products made from them.",
       seoTitle: "Allergen Labelling in Taiwan: The 11 Allergens",
       seoDescription:
-        "Since 1 July 2020 Taiwan has required 11 allergens on food labels: crustaceans, mango, peanuts, cow’s and goat’s milk, eggs, tree nuts, sesame, cereals containing gluten, soybeans, fish, and sulphites, with the legal basis.",
+        "Taiwan requires 11 allergens on food labels: crustaceans, mango, peanuts, milk, eggs, tree nuts, sesame, gluten cereals, soybeans, fish and sulphites.",
       zhDigest: "8148c068",
     },
     "gmo-food-labeling": {

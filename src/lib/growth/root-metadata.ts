@@ -5,8 +5,14 @@ import { getGrowthSiteConfig } from "@/lib/request-site-config";
 import { growthOpenGraph, localePath, UI, type GrowthLocale } from "./locale";
 
 const DESCRIPTION: Record<GrowthLocale, string> = {
-  zh: "以食品安全、營養科學與飲食標示為核心的知識整理站：主題中心、實體頁與可追溯的來源。",
+  zh: "查食品安全、食品標示、農藥殘留與外食營養的名詞定義和台灣法規，每則都附可追溯的來源。讀食安新聞之前，先查清楚定義。",
   en: "A reference site on Taiwanese food safety, nutrition and food labelling: topic hubs, a glossary of terms and traceable sources.",
+};
+
+/** 首頁（與沒有自訂標題的頁面）的完整標題。 */
+const HOME_TITLE: Record<GrowthLocale, string> = {
+  zh: `${UI.zh.siteName}｜食品安全、食品標示與營養名詞查詢`,
+  en: UI.en.siteName,
 };
 
 const TITLE_TEMPLATE: Record<GrowthLocale, string> = {
@@ -25,14 +31,14 @@ export async function growthRootMetadata(locale: GrowthLocale): Promise<Metadata
     // The growth site is its own publication with its own domain. It must
     // self-canonicalise, otherwise it can never rank for its own pages.
     metadataBase: new URL(config.canonicalBaseUrl),
-    title: { default: UI[locale].siteName, template: TITLE_TEMPLATE[locale] },
+    title: { default: HOME_TITLE[locale], template: TITLE_TEMPLATE[locale] },
     description: DESCRIPTION[locale],
     robots: config.metaRobots,
     ...(verification ? { verification: { google: verification } } : {}),
     alternates: { canonical: homeUrl },
     openGraph: growthOpenGraph(locale, {
       url: homeUrl,
-      title: UI[locale].siteName,
+      title: HOME_TITLE[locale],
       description: DESCRIPTION[locale],
     }),
   };
