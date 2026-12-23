@@ -10,6 +10,12 @@ import type { PrimaryArticle } from "@/lib/growth/primary-articles";
  */
 export const primaryArticles: PrimaryArticle[] = [
   {
+    "title": "台灣進口豬肉版圖大洗牌！巴拉圭、荷蘭強勢崛起，加拿大、西班牙、丹麥三強寶座還穩嗎？",
+    "url": "https://soweread.com/taiwan-pork-imports/",
+    "datePublished": "2026-12-23",
+    "group": "food-production"
+  },
+  {
     "title": "豬也會得恐慌症？揭開豬隻「緊迫基因」的秘密：從天外飛豬、動物福利看懂台灣豬肉優勢",
     "url": "https://soweread.com/pig-stress-gene/",
     "datePublished": "2026-12-17",

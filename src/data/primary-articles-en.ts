@@ -10,6 +10,12 @@ import type { PrimaryArticle } from "@/lib/growth/primary-articles";
  */
 export const primaryArticlesEn: PrimaryArticle[] = [
   {
+    "title": "Taiwan's Imported Pork Shake-Up: Can Canada, Spain and Denmark Hold On as Paraguay and the Netherlands Surge?",
+    "url": "https://soweread.com/en/taiwan-pork-imports/",
+    "datePublished": "2026-12-23",
+    "group": "food-production"
+  },
+  {
     "title": "Can Pigs Have Panic Attacks? The Stress Gene, Flying Pigs, Animal Welfare and the Case for Taiwan Pork",
     "url": "https://soweread.com/en/pig-stress-gene/",
     "datePublished": "2026-12-17",
