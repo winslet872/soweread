@@ -80,6 +80,16 @@ export const readerGuideSourcesEn: Record<string, EnglishGuideSource> = {
     publisher: "Ministry of Health and Welfare",
     version: "2025-01-01",
   },
+  "one-health-plan-2026": {
+    title: "National One Health Joint Plan of Action: building a healthy, sustainable Taiwan",
+    publisher: "Executive Yuan",
+    version: "2025-07-24",
+  },
+  "one-health-day-2026": {
+    title: "Marking World Health Day: advancing joint One Health action with science",
+    publisher: "Ministry of Health and Welfare",
+    version: "2026-04-07",
+  },
   "woah-one-health": {
     title: "One Health (OHHLEP definition)",
     publisher: "World Organisation for Animal Health (WOAH)",
@@ -451,8 +461,9 @@ export const entityReaderGuidesEn: Record<string, EnglishReaderGuide> = {
         title: "Step 2: How Taiwan actually uses the framework",
         paragraphs: [
           "Taiwan’s 2025 action plan on antimicrobial resistance uses One Health as the framework for cooperation between ministries, with the Centers for Disease Control, the Taiwan Food and Drug Administration and the Ministry of Agriculture running it jointly. In this case One Health is more than a concept: it is the reason given for putting three different authorities into a single action plan.",
+          "The National One Health Joint Plan of Action, launched in 2026, widens the scope beyond antimicrobial resistance, with a budget of about NT$10.39 billion. It has six action tracks: an integrated system; emerging zoonotic diseases; endemic and vector-borne diseases; food safety risks; antimicrobial resistance; and the environment. Two of them bear most directly on food. The food safety track covers process monitoring, border inspection and alignment with international rules. The antimicrobial resistance track links monitoring data on people, animals and plants.",
         ],
-        sourceIds: ["amr-plan-2025"],
+        sourceIds: ["amr-plan-2025", "one-health-plan-2026", "one-health-day-2026"],
       },
     ],
     questions: [
@@ -466,12 +477,17 @@ export const entityReaderGuidesEn: Record<string, EnglishReaderGuide> = {
         answer:
           "According to published material, it serves as the cooperation framework for the 2025 cross-ministry action plan on antimicrobial resistance. This page does not cover the full content of that plan; see the original announcement and plan documents.",
       },
+      {
+        question: "What is the National One Health Joint Plan of Action?",
+        answer:
+          "A five-year plan (2026–2030) in which the Executive Yuan brings together the Ministry of Health and Welfare, the Ministry of Agriculture, the Ministry of Environment and the Ministry of the Interior. It uses the One Health framework to deal with zoonotic diseases, food safety, antimicrobial resistance and environmental risks.",
+      },
     ],
     links: [
       { href: "/en/entities/antimicrobial-resistance", label: "Further reading: the definition of antimicrobial resistance and Taiwan’s action plan" },
       { href: "/en/topics/pesticides-and-veterinary-drugs", label: "Back to Pesticides, Veterinary Drugs & Additives" },
     ],
-    zhDigest: "73fb3621",
+    zhDigest: "1f6c9969",
   },
   "organic-certification-mark": {
     slug: "organic-certification-mark",

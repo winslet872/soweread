@@ -130,6 +130,22 @@ export const readerGuideSources = [
     retrievedAt: "2026-09-03",
   },
   {
+    id: "one-health-plan-2026",
+    title: "國家防疫一體聯合行動方案—打造健康永續臺灣",
+    publisher: "行政院",
+    url: "https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/f8dbf304-2a63-4f42-8730-ccfd1341c6f2",
+    version: "2025-07-24",
+    retrievedAt: "2026-12-28",
+  },
+  {
+    id: "one-health-day-2026",
+    title: "響應世界衛生日 與科學同行推動「防疫一體」聯合行動",
+    publisher: "衛生福利部",
+    url: "https://mohw.gov.tw/cp-2704-86036-1.html",
+    version: "2026-04-07",
+    retrievedAt: "2026-12-28",
+  },
+  {
     id: "woah-one-health",
     title: "One Health（OHHLEP 定義）",
     publisher: "World Organisation for Animal Health (WOAH)",
@@ -461,13 +477,15 @@ export const entityReaderGuides: ReaderGuide[] = [
         title: "第二步：台灣怎麼實際用這個框架",
         paragraphs: [
           "台灣在民國 114 年的抗生素抗藥性管理行動計畫中，以防疫一體作為跨部會合作的架構，由疾管署、食藥署與農業部共同執行。這代表「防疫一體」在這個案例裡不只是概念，而是被用來說明為什麼三個不同主管機關要放進同一份行動計畫。",
+          "115 年啟動的「國家防疫一體聯合行動方案」把範圍擴大到抗藥性以外，編列約 103.9 億元。方案有六條行動路徑：整合制度、新興人畜共通疾病、地域性與病媒傳播疾病、食品安全風險、抗生素抗藥性，以及環境。和食物最直接相關的是其中兩條：食品安全風險，包括製程監測、邊境查驗與法規接軌；抗生素抗藥性，包括串聯人類與動植物的監測資料。",
         ],
-        sourceIds: ["amr-plan-2025"],
+        sourceIds: ["amr-plan-2025", "one-health-plan-2026", "one-health-day-2026"],
       },
     ],
     questions: [
       { question: "防疫一體只是動物防疫的概念嗎？", answer: "不是。依引用的 OHHLEP 定義，涵蓋人類健康、動物健康與生態系健康三者；動物防疫只是這個框架下的其中一個應用領域。" },
       { question: "台灣官方文件裡，防疫一體具體做了什麼？", answer: "依已公開資料，它被用作 114 年跨部會抗生素抗藥性管理行動計畫的合作框架；本頁未涵蓋該計畫的完整內容，需要查看原始公告與計畫文件。" },
+      { question: "「國家防疫一體聯合行動方案」是什麼？", answer: "行政院整合衛福部、農業部、環境部與內政部推動的五年期方案，期程為民國 115–119 年（2026–2030 年），用防疫一體的架構處理人畜共通疾病、食品安全、抗生素抗藥性與環境風險。" },
     ],
     links: [
       { href: "/entities/antimicrobial-resistance", label: "延伸閱讀：抗生素抗藥性的定義與台灣的行動計畫" },

@@ -139,11 +139,11 @@ export const growthContentEn: GrowthContentEn = {
       name: "One Health",
       aliases: ["One Health approach"],
       description:
-        "One Health is an integrated framework that treats human health, animal health and ecosystem health as interdependent. The OHHLEP definition cited by WOAH is “an integrated, unifying approach that aims to sustainably balance and optimize the health of people, animals and ecosystems”. Taiwan’s 2025 action plan on antimicrobial resistance uses One Health as the framework for cooperation across government agencies.",
+        "One Health is an integrated framework that treats human health, animal health and ecosystem health as interdependent. The OHHLEP definition cited by WOAH is “an integrated, unifying approach that aims to sustainably balance and optimize the health of people, animals and ecosystems”. Taiwan’s 2025 action plan on antimicrobial resistance uses One Health as the framework for cooperation across government agencies. From 2026 the Executive Yuan has taken this further with the National One Health Joint Plan of Action (2026–2030), which brings together the Ministry of Health and Welfare, the Ministry of Agriculture, the Ministry of Environment and the Ministry of the Interior.",
       seoTitle: "What Is One Health? How Taiwan Applies It",
       seoDescription:
-        "One Health treats the health of people, animals and the environment as one. The international definition, and how Taiwan uses it against drug resistance.",
-      zhDigest: "c68ee1b5",
+        "One Health treats the health of people, animals and the environment as one. The international definition, and what Taiwan’s 2026–2030 national plan covers.",
+      zhDigest: "fdff4685",
     },
     iarc: {
       name: "International Agency for Research on Cancer (IARC)",
@@ -508,6 +508,18 @@ export const growthContentEn: GrowthContentEn = {
       publisher: "Ministry of Health and Welfare",
       note: "Carried out jointly by the Taiwan Centers for Disease Control, the Taiwan Food and Drug Administration and the Ministry of Agriculture.",
       zhDigest: "cbda74e3",
+    },
+    "src-one-health-plan-2026": {
+      title: "National One Health Joint Plan of Action: building a healthy, sustainable Taiwan",
+      publisher: "Executive Yuan",
+      note: "The plan runs from 2026 to 2030 and sets out six action tracks.",
+      zhDigest: "a23d45c7",
+    },
+    "src-one-health-day-2026": {
+      title: "Marking World Health Day: advancing joint One Health action with science",
+      publisher: "Ministry of Health and Welfare",
+      note: "States that the plan was launched in 2026, which ministries take part and the budget.",
+      zhDigest: "925e0625",
     },
     "src-data-pesticide": {
       title: "Dataset: pesticide residues in fruit and vegetables from market surveys",
