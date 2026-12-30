@@ -10,6 +10,12 @@ import type { PrimaryArticle } from "@/lib/growth/primary-articles";
  */
 export const primaryArticles: PrimaryArticle[] = [
   {
+    "title": "豬肉價格為何漲不停？進口豬肉關稅、萊豬真相與10年台灣豬價走勢一次看懂",
+    "url": "https://soweread.com/taiwan-pork-prices/",
+    "datePublished": "2026-12-30",
+    "group": "food-production"
+  },
+  {
     "title": "台灣進口豬肉版圖大洗牌！巴拉圭、荷蘭強勢崛起，加拿大、西班牙、丹麥三強寶座還穩嗎？",
     "url": "https://soweread.com/taiwan-pork-imports/",
     "datePublished": "2026-12-23",

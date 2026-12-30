@@ -10,6 +10,12 @@ import type { PrimaryArticle } from "@/lib/growth/primary-articles";
  */
 export const primaryArticlesEn: PrimaryArticle[] = [
   {
+    "title": "Why Do Pork Prices Keep Rising? Import Tariffs, the Ractopamine Truth and 10 Years of Taiwan Pork Prices",
+    "url": "https://soweread.com/en/taiwan-pork-prices/",
+    "datePublished": "2026-12-30",
+    "group": "food-production"
+  },
+  {
     "title": "Taiwan's Imported Pork Shake-Up: Can Canada, Spain and Denmark Hold On as Paraguay and the Netherlands Surge?",
     "url": "https://soweread.com/en/taiwan-pork-imports/",
     "datePublished": "2026-12-23",
